@@ -3,6 +3,7 @@ import ProtectedLayout from './components/ProtectedLayout'
 // Pages
 import Home from './pages/Home'
 import Login from './pages/Login'
+import Statistics from './pages/Statistics'
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
       <Routes>
         <Route element={<ProtectedLayout />}>
           <Route path='/' element={<Home />} />
+          <Route path='/statistics' element={<Statistics />} />
         </Route>
         <Route path='/login' element={<Login />} />
       </Routes>

@@ -7,11 +7,13 @@ export default function ProtectedLayout() {
   const isAuthenticated = useAuth((state) => state.isAuthenticated)
 
   return isAuthenticated ? (
-    <div className='bg-[#F8F8F8] min-h-screen'>
+    <div className='bg-[#F8F8F8] min-h-screen pt-[171px]'>
       <Sidebar />
       <main>
         <Navbar />
-        <Outlet />
+        <section className='ml-[345px] pl-10 pr-6'>
+          <Outlet />
+        </section>
       </main>
     </div>
   ) : (
