@@ -1,5 +1,54 @@
+import { Link } from 'react-router-dom'
+import Logo from '../assets/global-crop-logo-white.svg'
+import PieChart from '../assets/icons/pie-chart.svg'
+import BarChart from '../assets/icons/bar-chart.svg'
+import Cart from '../assets/icons/cart.svg'
+import Document from '../assets/icons/document.svg'
+import Layers from '../assets/icons/layers.svg'
+import UFO from '../assets/icons/ufo.svg'
+import Virus from '../assets/icons/virus.svg'
+import Map from '../assets/icons/map.svg'
+
 export const Sidebar = () => {
+  const links = [
+    { name: 'Статистика', icon: PieChart, href: '/statistics' },
+    { name: 'Анализ', icon: BarChart, href: '/analysis' },
+    { name: 'Карта', icon: Map, href: '/map' },
+    { name: 'SWOT-анализ', icon: Layers, href: '/swot-analysis' },
+    { name: 'Отчёты', icon: Document, href: '/reports' },
+    { name: 'Урожайность', icon: Cart, href: '/yield' },
+    { name: 'Заболевания', icon: Virus, href: '/diseases', soon: true },
+    { name: 'Дронотехника', icon: UFO, href: '/dronetech', soon: true },
+  ]
   return (
-    <aside>Sidebar</aside>
+    <aside className='w-[345px] bg-primary text-white h-screen rounded-r-[40px] rounded-br-[40px] px-8 py-9'>
+      <div className='flex items-center gap-5 text-[26px] font-bold mb-8'>
+        <img src={Logo} alt='Global Crop Logo' /> GLOBAL CROP
+      </div>
+      <div className='mt-24'>
+        {links.map((link, index) => (
+          <Link
+            key={index}
+            to={link.href}
+            className={`flex items-center gap-4  w-fit mb-6 text-lg font-medium hover:text-secondary transition-colors relative ${
+              link.soon ? 'text-gray-400 cursor-not-allowed' : 'text-white'
+            }`}
+            onClick={(e) => {
+              if (link.soon) {
+                e.preventDefault()
+              }
+            }}
+          >
+            <img src={link.icon} alt={link.name} className='w-6 h-6' />
+            {link.name}
+            {link.soon && (
+              <div className='absolute right-0 top-0 -translate-y-[10px] translate-x-[42px] text-[10px] font-semibold bg-accent/50 text-white py-0.5 px-2.5 rounded-full'>
+                Скоро
+              </div>
+            )}
+          </Link>
+        ))}
+      </div>
+    </aside>
   )
 }

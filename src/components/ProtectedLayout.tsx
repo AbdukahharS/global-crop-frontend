@@ -8,9 +8,9 @@ export default function ProtectedLayout() {
 
   return isAuthenticated ? (
     <>
-      <Navbar />
+      <Sidebar />
       <main>
-        <Sidebar />
+        <Navbar />
         <Outlet />
       </main>
     </>
