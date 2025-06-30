@@ -1,5 +1,6 @@
-import PieChart from '../assets/icons/pie-chart-color.svg'
-import BgLogo from '../assets/bg-logo.svg'
+import { Link } from 'react-router-dom'
+import PieChart from '../../assets/icons/pie-chart-color.svg'
+import BgLogo from '../../assets/bg-logo.svg'
 
 const Statistics = () => {
   const agricultureData = [
@@ -21,18 +22,18 @@ const Statistics = () => {
         </div>
         <div className='flex flex-row mt-[50px] gap-24'>
           <div className='w-1/2'>
-            <div className='py-2.5 mx-auto border-primary border bg-white rounded-4xl px-20 font-semibold text-[26px] text-primary w-fit'>
+            <Link to='/statistics/crops' className='py-2.5 mx-auto border-primary border bg-white rounded-4xl px-20 font-semibold text-[26px] text-primary w-fit'>
               Пшеница
-            </div>
+            </Link>
             <div className='bg-white/40 pt-3 px-12 pb-16 rounded-[40px] mt-7'>
             {agricultureData.map((item, ind) => (
                 <div key={ind} className={`font-medium text-xl mt-7 ${ind !== agricultureData.length - 1 && 'pb-7 border-b'}`}>{item}</div>
             ))}</div>
           </div>
           <div className='w-1/2'>
-            <div className='py-2.5 mx-auto border-primary border bg-white rounded-4xl px-20 font-semibold text-[26px] text-primary w-fit'>
+            <Link to='/statistics/crops' className='py-2.5 mx-auto border-primary border bg-white rounded-4xl px-20 font-semibold text-[26px] text-primary w-fit'>
               Хлопок
-            </div>
+            </Link>
             <div className='bg-white/40 pt-3 px-12 pb-16 rounded-[40px] mt-7'>
             {agricultureData.map((item, ind) => (
                 <div key={ind} className={`font-medium text-xl mt-7 ${ind !== agricultureData.length - 1 && 'pb-7 border-b'}`}>{item}</div>
