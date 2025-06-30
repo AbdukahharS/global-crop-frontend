@@ -15,7 +15,7 @@ const Statistics = () => {
   ]
   return (
     <>
-      <div className='pr-16 pb-20'>
+      <div className='pr-16 pb-20 z-10'>
         <div className='flex flex-row items-center gap-5 font-montserrat font-bold text-primary text-2xl'>
           <img src={PieChart} alt='Pie Chart' />
           Статистика

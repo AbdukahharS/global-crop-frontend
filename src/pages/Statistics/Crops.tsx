@@ -1,27 +1,90 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PieChart from '../../assets/icons/pie-chart-color.svg'
 import ChevronRight from '../../assets/icons/chevron-right.svg'
 import ChevronDown from '../../assets/icons/chevron-down.svg'
+import Dropdown from '../../components/Dropdown'
+
+const regions = ['Ташкент', 'Самарканд', 'Бухара']
 
 const Crops = () => {
+  const [openDropdown, setOpenDropdown] = useState(false)
+  const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
+  const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
+  const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null)
+
   return (
-    <div className='pr-16 pb-20'>
+    <div className='pb-20'>
       <div className='flex flex-row items-center gap-5 font-montserrat font-bold text-primary text-2xl'>
         <img src={PieChart} alt='Pie Chart' />
         Статистика
       </div>
+
       <div className='flex flex-row items-center gap-4 text-xl font-semibold text-primary mt-9'>
-        <Link className='opacity-50' to='/statistics'>Статистика</Link>
-        erdsgyssertfrr
+        <Link className='opacity-50' to='/statistics'>
+          Статистика
+        </Link>
         <img src={ChevronRight} />
         <span>Пшеница</span>
       </div>
-      <div className='flex flex-row gap-7 items-center mt-11'>
-        <button className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary'>
-          Список регионов
-          <img src={ChevronDown} />
-        </button>
+
+      <div className='flex flex-row gap-7 mt-11 items-start'>
+        <div className='flex flex-col gap-3'>
+          <button
+            className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
+            onClick={() => setOpenDropdown((prev) => !prev)}
+          >
+            Список регионов
+            <img
+              src={ChevronDown}
+              className={`transition-transform duration-300 ${
+                openDropdown ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+          <Dropdown
+            openDropdown={openDropdown}
+            regions={regions}
+            setSelectedRegion={setSelectedRegion}
+            selectedRegion={selectedRegion}
+          />
+        </div>
+        <div className='flex flex-col gap-3'>
+          <button
+            className={`py-[9px] border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium w-max
+            ${
+              selectedRegion
+                ? 'border-primary text-primary'
+                : 'border-gray-300 text-gray-400 !cursor-not-allowed opacity-50'
+            }`}
+            onClick={() => {
+              if (selectedRegion) setOpenDistrictDropdown((prev) => !prev)
+            }}
+            disabled={!selectedRegion}
+          >
+            Список районов
+            <img
+              src={ChevronDown}
+              className={`transition-transform duration-300 ${
+                openDistrictDropdown ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+          <Dropdown
+            openDropdown={openDistrictDropdown}
+            regions={regions}
+            setSelectedRegion={setSelectedDistrict}
+            selectedRegion={selectedDistrict}
+          />
+        </div>
+        <input
+          type='text'
+          className='py-[9px] border bg-white rounded-4xl px-7 font-medium border-primary text-primary min-w-sm'
+          placeholder='ИНН  Фермера или кадастровый номер'
+        />
+        <button className='bg-accent py-2.5 text-white rounded-full px-10 font-semibold'>Поиск</button>
       </div>
+      <div className='bg-white rounded-[20px] p-8 mt-11'></div>
     </div>
   )
 }
