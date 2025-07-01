@@ -12,7 +12,7 @@ const Dropdown = ({openDropdown, regions, setSelectedRegion, selectedRegion}: Dr
         openDropdown ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
       }`}
     >
-      <ul className='flex flex-col rounded-[20px] shadow w-56 bg-white mt-2 py-5'>
+      <ul className='flex flex-col rounded-[20px] shadow bg-white mt-2 py-5'>
         {regions.map((region) => (
           <li
             key={region}

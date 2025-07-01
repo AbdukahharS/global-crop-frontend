@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import PieChart from '../../assets/icons/pie-chart-color.svg'
 import ChevronRight from '../../assets/icons/chevron-right.svg'
 import ChevronDown from '../../assets/icons/chevron-down.svg'
@@ -8,10 +8,15 @@ import Dropdown from '../../components/Dropdown'
 const regions = ['Ташкент', 'Самарканд', 'Бухара']
 
 const Crops = () => {
+  const navigate = useNavigate()
   const [openDropdown, setOpenDropdown] = useState(false)
   const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null)
+
+  const handleClick = () => {
+    navigate('/statistics/crops/farmer')
+  }
 
   return (
     <div className='pb-20'>
@@ -82,7 +87,7 @@ const Crops = () => {
           className='py-[9px] border bg-white rounded-4xl px-7 font-medium border-primary text-primary min-w-sm'
           placeholder='ИНН  Фермера или кадастровый номер'
         />
-        <button className='bg-accent py-2.5 text-white rounded-full px-10 font-semibold'>Поиск</button>
+        <button className='bg-accent py-2.5 text-white rounded-full px-10 font-semibold' onClick={handleClick}>Поиск</button>
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-11'></div>
     </div>
