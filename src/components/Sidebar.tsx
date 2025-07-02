@@ -12,7 +12,7 @@ import Map from '../assets/icons/map.svg'
 export const Sidebar = () => {
   const links = [
     { name: 'Статистика', icon: PieChart, href: '/statistics' },
-    { name: 'Анализ', icon: BarChart, href: '/analysis' },
+    { name: 'Свод-анализ', icon: BarChart, href: '/analysis' },
     { name: 'Карта', icon: Map, href: '/map' },
     { name: 'SWOT-анализ', icon: Layers, href: '/swot-analysis' },
     { name: 'Отчёты', icon: Document, href: '/reports' },
