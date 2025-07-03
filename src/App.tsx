@@ -11,6 +11,7 @@ import RegionAnalysis from './pages/Analysis/Region'
 import Map from './pages/Map/Map'
 import FarmerMap from './pages/Map/Farmer'
 import Reports from './pages/Reports'
+import Yield from './pages/Yield'
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
           <Route path='/map' element={<Map />} />
           <Route path='/map/farmer' element={<FarmerMap />} />
           <Route path='/reports' element={<Reports />} />
+          <Route path='/yield' element={<Yield />} />
         </Route>
         <Route path='/login' element={<Login />} />
       </Routes>
