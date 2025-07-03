@@ -8,6 +8,8 @@ import Crops from './pages/Statistics/Crops'
 import Farmer from './pages/Statistics/Farmer'
 import Analysis from './pages/Analysis/Analysis'
 import RegionAnalysis from './pages/Analysis/Region'
+import Map from './pages/Map/Map'
+import FarmerMap from './pages/Map/Farmer'
 
 function App() {
   return (
@@ -20,6 +22,8 @@ function App() {
           <Route path='/statistics/crops/farmer' element={<Farmer />} />
           <Route path='/analysis' element={<Analysis />} />
           <Route path='/analysis/region' element={<RegionAnalysis />} />
+          <Route path='/map' element={<Map />} />
+          <Route path='/map/farmer' element={<FarmerMap />} />
         </Route>
         <Route path='/login' element={<Login />} />
       </Routes>
