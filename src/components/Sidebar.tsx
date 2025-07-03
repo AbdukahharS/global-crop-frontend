@@ -4,7 +4,7 @@ import PieChart from '../assets/icons/pie-chart.svg'
 import BarChart from '../assets/icons/bar-chart.svg'
 import Cart from '../assets/icons/cart.svg'
 import Document from '../assets/icons/document.svg'
-import Layers from '../assets/icons/layers.svg'
+// import Layers from '../assets/icons/layers.svg'
 import UFO from '../assets/icons/ufo.svg'
 import Virus from '../assets/icons/virus.svg'
 import Map from '../assets/icons/map.svg'
@@ -14,7 +14,7 @@ export const Sidebar = () => {
     { name: 'Статистика', icon: PieChart, href: '/statistics' },
     { name: 'Свод-анализ', icon: BarChart, href: '/analysis' },
     { name: 'Карта', icon: Map, href: '/map' },
-    { name: 'SWOT-анализ', icon: Layers, href: '/swot-analysis' },
+    // { name: 'SWOT-анализ', icon: Layers, href: '/swot-analysis' },
     { name: 'Отчёты', icon: Document, href: '/reports' },
     { name: 'Урожайность', icon: Cart, href: '/yield' },
     { name: 'Заболевания', icon: Virus, href: '/diseases', soon: true },
