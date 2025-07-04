@@ -1,11 +1,19 @@
 import { useState } from 'react'
+import { Modal } from '../components/Modal'
 import Widget from '../assets/icons/widget-color.svg'
 import Trash from '../assets/icons/trash.svg'
 import Dots from '../assets/icons/three-dot.svg'
+import User from '../assets/icons/user.svg'
+import Map from '../assets/icons/map-gray.svg'
+import Phone from '../assets/icons/phone.svg'
+import Envelope from '../assets/icons/envelope.svg'
+import HandUp from '../assets/icons/user-hand-up.svg'
 
 const Panel = () => {
   const [selected, setSelected] = useState<number[]>([])
   const [openMenuIndex, setOpenMenuIndex] = useState<number | null>(null)
+  const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false)
+  const [isStep2, setIsStep2] = useState<boolean>(false)
 
   const data = Array(5).fill({
     name: 'Akbar Cholponovich',
@@ -31,6 +39,11 @@ const Panel = () => {
     setOpenMenuIndex((prev) => (prev === index ? null : index))
   }
 
+  const handleSubmit = () => {
+    setIsStep2(false)
+    setIsAddModalOpen(false)
+  }
+
   return (
     <div className='pb-20 z-10'>
       <div className='flex flex-row items-center gap-5 font-montserrat font-bold text-primary text-2xl'>
@@ -51,7 +64,10 @@ const Panel = () => {
             Удалить
           </button>
         </div>
-        <button className='bg-primary py-3 px-14 rounded-full text-white font-semibold'>
+        <button
+          className='bg-primary py-3 px-14 rounded-full text-white font-semibold'
+          onClick={() => setIsAddModalOpen(true)}
+        >
           + Добавить пользователя
         </button>
       </div>
@@ -78,11 +94,15 @@ const Panel = () => {
                     `}
               />
             </span>
-            <span>{item.name}</span>
-            <span>{item.username}</span>
-            <span>{item.number}</span>
-            <span>{item.email}</span>
-            <span>{item.location}</span>
+            <span className='text-xl font-semibold'>{item.name}</span>
+            <span className='text-lg text-primary font-medium'>
+              {item.username}
+            </span>
+            <span className='text-lg font-medium'>{item.number}</span>
+            <span className='text-lg font-medium text-primary'>
+              {item.email}
+            </span>
+            <span className='text-lg font-medium'>{item.location}</span>
             <div className='relative'>
               <button onClick={() => toggleMenu(ind)} className='w-5'>
                 <img src={Dots} className='h-[21.5px] mx-auto' />
@@ -105,6 +125,108 @@ const Panel = () => {
           </div>
         ))}
       </div>
+      <Modal isOpen={isAddModalOpen} onClose={() => setIsAddModalOpen(false)}>
+        <h2 className='text-primary text-center font-semibold text-2xl'>
+          Добавить пользователя
+        </h2>
+        {!isStep2 ? (
+          <>
+            <div className='flex flex-row flex-wrap gap-x-10 gap-y-5 mt-11'>
+              <div className='relative w-[calc(50%-20px)]'>
+                <img src={User} className='absolute left-5 top-[9px]' />
+                <input
+                  type='text'
+                  className='bg-white p-2 pl-12 rounded-full w-full'
+                  placeholder='Имя'
+                />
+              </div>
+              <div className='relative w-[calc(50%-20px)]'>
+                <img src={Map} className='absolute left-5 top-[9px]' />
+                <input
+                  type='text'
+                  className='bg-white p-2 pl-12 rounded-full w-full'
+                  placeholder='Регион'
+                />
+              </div>
+              <div className='relative w-[calc(50%-20px)]'>
+                <img src={User} className='absolute left-5 top-[9px]' />
+                <input
+                  type='text'
+                  className='bg-white p-2 pl-12 rounded-full w-full'
+                  placeholder='Фамилия'
+                />
+              </div>
+              <div className='relative w-[calc(50%-20px)]'>
+                <img src={Map} className='absolute left-5 top-[9px]' />
+                <input
+                  type='text'
+                  className='bg-white p-2 pl-12 rounded-full w-full'
+                  placeholder='Район'
+                />
+              </div>
+              <div className='relative w-[calc(50%-20px)]'>
+                <img src={Phone} className='absolute left-5 top-[9px]' />
+                <input
+                  type='text'
+                  className='bg-white p-2 pl-12 rounded-full w-full'
+                  placeholder='Номер телефона'
+                />
+              </div>
+              <div className='relative w-[calc(50%-20px)]'>
+                <img src={Envelope} className='absolute left-5 top-[9px]' />
+                <input
+                  type='text'
+                  className='bg-white p-2 pl-12 rounded-full w-full'
+                  placeholder='Email'
+                />
+              </div>
+            </div>
+            <button
+              className='mt-11 bg-primary text-white font-medium py-1.5 px-16 rounded-full mx-auto block'
+              onClick={() => setIsStep2(true)}
+            >
+              Продолжить
+            </button>
+          </>
+        ) : (
+          <>
+            <div className='flex flex-col gap-y-5 mt-11 items-center justify-center'>
+              <div className='relative w-[calc(50%-20px)] min-w-60'>
+                <img src={HandUp} className='absolute left-5 top-[9px]' />
+                <input
+                  type='text'
+                  className='bg-white p-2 pl-12 rounded-full w-full'
+                  placeholder='Никнейм'
+                />
+              </div>
+              <input
+                type='password'
+                className='bg-white p-2 px-5 rounded-full w-[calc(50%-20px)] min-w-60'
+                placeholder='Пароль'
+              />
+              <input
+                type='password'
+                className='bg-white p-2 px-5 rounded-full w-[calc(50%-20px)] min-w-60'
+                placeholder='Подтвердите пароль'
+              />
+              <div className='flex flex-row items-center w-[calc(50%-20px)] min-w-60 gap-5'>
+                <button
+                  className='bg-white text-primary border border-primary font-medium py-1.5 rounded-full flex-1'
+                  onClick={handleSubmit}
+                >
+                  Назад
+                </button>
+                <button
+                  className='bg-primary text-white font-medium py-1.5 rounded-full flex-1'
+                  onClick={handleSubmit}
+                >
+                  Добавить
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+      </Modal>
     </div>
   )
 }
