@@ -1,0 +1,52 @@
+{
+  "Sidebar": {
+    "statistics": "Статистика",
+    "analysis": "Свод-анализ",
+    "map": "Карта",
+    "reports": "Отчёты",
+    "yield": "Урожайность",
+    "diseases": "Заболевания",
+    "dronetech": "Дронотехника",
+    "soon": "Скоро"
+  },
+  "Statistics": {
+    "title": "Статистика",
+    "totalSownArea": "Общая посевная площадь: 30 000 га",
+    "landownersCount": "Количество землевладельцев: 1 025",
+    "registeredLandsCount": "Количество зарегистрированных земель: 6 347",
+    "contoursCount": "Количество контуров: 9 428",
+    "wellCultivatedFields": "Процент хорошо выращенных полей: 60%",
+    "mediumCultivatedFields": "Процент средне выращенных полей: 25%",
+    "poorlyCultivatedFields": "Процент плохо выращенных полей: 10%",
+    "unplantedFields": "Процент непосаженных полей: 5%",
+    "wheat": "Пшеница",
+    "cotton": "Хлопок"
+  },
+  "Login": {
+    "globalCrop": "GLOBAL CROP",
+    "loginTitle": "Вход",
+    "usernamePlaceholder": "Username",
+    "passwordPlaceholder": "Пароль",
+    "errorMessage": "Неверный пароль или username !",
+    "continueButton": "Продолжить",
+    "contactUsButton": "Связаться с нами"
+  },
+  "Reports": {
+    "title": "Отчёты",
+    "filterButton": "Фильтры",
+    "filterWellPlanted": "Хорошо посаженные",
+    "filterPoorlyPlanted": "Плохо посаженные",
+    "filterMediumPlanted": "Средне посаженные",
+    "regionList": "Список регионов",
+    "districtList": "Список районов",
+    "farmerInnPlaceholder": "ИНН Фермера или кадастровый номер",
+    "searchButton": "Поиск",
+    "tableId": "ID",
+    "tableName": "Название отчета",
+    "tableExport": "Экспорт",
+    "downloadFile": "Скачать файл",
+    "tashkent": "Ташкент",
+    "samarkand": "Самарканд",
+    "bukhara": "Бухара"
+  }
+}

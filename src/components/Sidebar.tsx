@@ -8,6 +8,7 @@ import Document from '../assets/icons/document.svg'
 import UFO from '../assets/icons/ufo.svg'
 import Virus from '../assets/icons/virus.svg'
 import Map from '../assets/icons/map.svg'
+import Panel from '../assets/icons/widget.svg'
 
 export const Sidebar = () => {
   const links = [
@@ -19,6 +20,7 @@ export const Sidebar = () => {
     { name: 'Урожайность', icon: Cart, href: '/yield' },
     { name: 'Заболевания', icon: Virus, href: '/diseases', soon: true },
     { name: 'Дронотехника', icon: UFO, href: '/dronetech', soon: true },
+    { name: 'Панель управления', icon: Panel, href: '/panel' },
   ]
   return (
     <aside className='w-[345px] bg-primary text-white h-screen rounded-r-[40px] rounded-br-[40px] px-8 py-9 fixed top-0 left-0'>
