@@ -4,10 +4,10 @@ import ChevronDown from '../assets/icons/chevron-down.svg'
 import Dropdown from '../components/Dropdown'
 import Document from '../assets/icons/reports-color.svg'
 import ChevronRightWhite from '../assets/icons/chevron-right-white.svg'
-
-const regions = ['Ташкент', 'Самарканд', 'Бухара']
+import { useTranslation } from 'react-i18next'
 
 const Reports = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [openFilter, setOpenFilter] = useState(false)
   const [openDropdown, setOpenDropdown] = useState(false)
@@ -19,20 +19,29 @@ const Reports = () => {
     navigate('/statistics/crops/farmer')
   }
 
-  const filters = ['Хорошо посаженные', 'Плохо посаженные', 'Средне посаженные']
+  const regions = [
+    t('Reports.tashkent'),
+    t('Reports.samarkand'),
+    t('Reports.bukhara'),
+  ]
+  const filters = [
+    t('Reports.filterWellPlanted'),
+    t('Reports.filterPoorlyPlanted'),
+    t('Reports.filterMediumPlanted'),
+  ]
 
   return (
     <div className='pb-20'>
       <div className='flex flex-row items-center gap-5 font-montserrat font-bold text-primary text-2xl'>
         <img src={Document} alt='Pie Chart' />
-        Отчёты
+        {t('Reports.title')}
       </div>
       <div className='flex flex-row mt-11 bg-white items-center gap-16 rounded-r-full w-fit'>
         <button
           className='bg-primary text-white flex flex-row gap-5 font-semibold py-3 px-14 rounded-full'
           onClick={() => setOpenFilter(!openFilter)}
         >
-          Фильтры{' '}
+          {t('Reports.filterButton')}{' '}
           <img
             src={ChevronRightWhite}
             className={`transition-transform duration-300 ${
@@ -56,7 +65,7 @@ const Reports = () => {
             className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
             onClick={() => setOpenDropdown((prev) => !prev)}
           >
-            Список регионов
+            {t('Reports.regionList')}
             <img
               src={ChevronDown}
               className={`transition-transform duration-300 ${
@@ -84,7 +93,7 @@ const Reports = () => {
             }}
             disabled={!selectedRegion}
           >
-            Список районов
+            {t('Reports.districtList')}
             <img
               src={ChevronDown}
               className={`transition-transform duration-300 ${
@@ -94,7 +103,7 @@ const Reports = () => {
           </button>
           <Dropdown
             openDropdown={openDistrictDropdown}
-            regions={regions}
+            regions={regions} // Assuming districts are also from the same list for now, or you'd fetch based on selectedRegion
             setSelectedRegion={setSelectedDistrict}
             selectedRegion={selectedDistrict}
           />
@@ -102,26 +111,26 @@ const Reports = () => {
         <input
           type='text'
           className='py-[9px] border bg-white rounded-4xl px-7 font-medium border-primary text-primary min-w-sm'
-          placeholder='ИНН  Фермера или кадастровый номер'
+          placeholder={t('Reports.farmerInnPlaceholder')}
         />
         <button
           className='bg-accent py-2.5 text-white rounded-full px-10 font-semibold'
           onClick={handleClick}
         >
-          Поиск
+          {t('Reports.searchButton')}
         </button>
       </div>
       <div className='bg-white rounded-[40px] p-6'>
         <div className='border border-primary rounded-[30px] py-8 px-7 flex flex-col gap-3'>
           <div className='flex flex-row items-center mb-4 gap-3'>
             <div className='w-60 py-4 border border-primary text-center rounded-xl'>
-              ID
+              {t('Reports.tableId')}
             </div>
             <div className='py-4 border border-primary text-center rounded-xl flex-1'>
-              Название отчета
+              {t('Reports.tableName')}
             </div>
             <div className='w-60 py-4 border border-primary text-center rounded-xl'>
-              Экспорт
+              {t('Reports.tableExport')}
             </div>
           </div>
           {Array(14)
@@ -135,7 +144,7 @@ const Reports = () => {
                   Report_Tashkent
                 </div>
                 <button className='w-60 py-4 border border-primary text-center rounded-xl transition-colors duration-300 cursor-pointer hover:bg-primary hover:text-white'>
-                  Скачать файл
+                  {t('Reports.downloadFile')}
                 </button>
               </div>
             ))}

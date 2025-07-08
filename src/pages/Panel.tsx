@@ -1,27 +1,78 @@
-import { useState } from 'react'
-import { Modal } from '../components/Modal'
+import { useState, useEffect } from 'react'
 import Widget from '../assets/icons/widget-color.svg'
 import Trash from '../assets/icons/trash.svg'
 import Dots from '../assets/icons/three-dot.svg'
-import User from '../assets/icons/user.svg'
-import Map from '../assets/icons/map-gray.svg'
-import Phone from '../assets/icons/phone.svg'
-import Envelope from '../assets/icons/envelope.svg'
-import HandUp from '../assets/icons/user-hand-up.svg'
+import api from '../api/axios'
+import { AddUserModal } from '../components/Modals/AddUserModal'
+import { useAuth } from '../store/useAuth'
+import { toast } from 'sonner'
+
+interface User {
+  first_name: string
+  last_name: string
+  phone: string
+  email: string
+  region_id: number
+  username: string
+  district_id: string | null
+}
+
+interface Region {
+  id: number
+  name: string
+  soato: string
+  area: number
+  cad_fix: string
+}
+
+interface District {
+  id: number
+  name: string
+  soato: string
+  area: number
+  cad_fix: string
+  region: number
+}
 
 const Panel = () => {
   const [selected, setSelected] = useState<number[]>([])
   const [openMenuIndex, setOpenMenuIndex] = useState<number | null>(null)
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false)
-  const [isStep2, setIsStep2] = useState<boolean>(false)
+  const [users, setUsers] = useState<User[]>([])
+  const access_token = useAuth((state) => state.access_token)
+  const [regions, setRegions] = useState<Region[]>([])
+  const [districts, setDistricts] = useState<District[]>([])
 
-  const data = Array(5).fill({
-    name: 'Akbar Cholponovich',
-    username: 'Akbar_24',
-    number: '+998 77 777 77 77',
-    email: 'akbarcholpon52@gmail.com',
-    location: 'Tashkent - Mirabad',
-  })
+  const fetchUsers = async () => {
+    try {
+      const res = await api.get('/users/', {
+        headers: {
+          Authorization: `Bearer ${access_token}`,
+          //   'Accept-Language': i18n.language,
+        },
+      })
+
+      setUsers(res.data.data)
+    } catch (error) {}
+  }
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const regionsRes = await api('/regions')
+        const districtsRes = await api('/districts')
+
+        setRegions(regionsRes.data.data)
+        setDistricts(districtsRes.data.data)
+      } catch (error: any) {
+        console.error(error)
+        toast.error(error?.message || error)
+      }
+    }
+
+    fetchData()
+    fetchUsers()
+  }, [])
 
   const handleChange = (numb: any) => {
     const ind = selected.indexOf(numb)
@@ -37,11 +88,6 @@ const Panel = () => {
 
   const toggleMenu = (index: number) => {
     setOpenMenuIndex((prev) => (prev === index ? null : index))
-  }
-
-  const handleSubmit = () => {
-    setIsStep2(false)
-    setIsAddModalOpen(false)
   }
 
   return (
@@ -72,7 +118,7 @@ const Panel = () => {
         </button>
       </div>
       <div className='flex flex-col gap-7 mt-10'>
-        {data.map((item, ind) => (
+        {users?.map((item, ind) => (
           <div
             key={ind}
             className='border border-primary py-5 px-8 rounded-full flex flex-row justify-between items-center'
@@ -94,15 +140,28 @@ const Panel = () => {
                     `}
               />
             </span>
-            <span className='text-xl font-semibold'>{item.name}</span>
+            <span className='text-xl font-semibold'>
+              {item.first_name} {item.last_name}
+            </span>
             <span className='text-lg text-primary font-medium'>
               {item.username}
             </span>
-            <span className='text-lg font-medium'>{item.number}</span>
+            <span className='text-lg font-medium'>{item.phone}</span>
             <span className='text-lg font-medium text-primary'>
               {item.email}
             </span>
-            <span className='text-lg font-medium'>{item.location}</span>
+            <span className='text-lg font-medium'>
+              {
+                regions.find((region: any) => region.id === item.region_id)
+                  ?.name
+              }
+              {item.district_id
+                ? '-' +
+                  districts.find(
+                    (district: any) => district.id === item.district_id
+                  )?.name
+                : ''}
+            </span>
             <div className='relative'>
               <button onClick={() => toggleMenu(ind)} className='w-5'>
                 <img src={Dots} className='h-[21.5px] mx-auto' />
@@ -125,108 +184,15 @@ const Panel = () => {
           </div>
         ))}
       </div>
-      <Modal isOpen={isAddModalOpen} onClose={() => setIsAddModalOpen(false)}>
-        <h2 className='text-primary text-center font-semibold text-2xl'>
-          Добавить пользователя
-        </h2>
-        {!isStep2 ? (
-          <>
-            <div className='flex flex-row flex-wrap gap-x-10 gap-y-5 mt-11'>
-              <div className='relative w-[calc(50%-20px)]'>
-                <img src={User} className='absolute left-5 top-[9px]' />
-                <input
-                  type='text'
-                  className='bg-white p-2 pl-12 rounded-full w-full'
-                  placeholder='Имя'
-                />
-              </div>
-              <div className='relative w-[calc(50%-20px)]'>
-                <img src={Map} className='absolute left-5 top-[9px]' />
-                <input
-                  type='text'
-                  className='bg-white p-2 pl-12 rounded-full w-full'
-                  placeholder='Регион'
-                />
-              </div>
-              <div className='relative w-[calc(50%-20px)]'>
-                <img src={User} className='absolute left-5 top-[9px]' />
-                <input
-                  type='text'
-                  className='bg-white p-2 pl-12 rounded-full w-full'
-                  placeholder='Фамилия'
-                />
-              </div>
-              <div className='relative w-[calc(50%-20px)]'>
-                <img src={Map} className='absolute left-5 top-[9px]' />
-                <input
-                  type='text'
-                  className='bg-white p-2 pl-12 rounded-full w-full'
-                  placeholder='Район'
-                />
-              </div>
-              <div className='relative w-[calc(50%-20px)]'>
-                <img src={Phone} className='absolute left-5 top-[9px]' />
-                <input
-                  type='text'
-                  className='bg-white p-2 pl-12 rounded-full w-full'
-                  placeholder='Номер телефона'
-                />
-              </div>
-              <div className='relative w-[calc(50%-20px)]'>
-                <img src={Envelope} className='absolute left-5 top-[9px]' />
-                <input
-                  type='text'
-                  className='bg-white p-2 pl-12 rounded-full w-full'
-                  placeholder='Email'
-                />
-              </div>
-            </div>
-            <button
-              className='mt-11 bg-primary text-white font-medium py-1.5 px-16 rounded-full mx-auto block'
-              onClick={() => setIsStep2(true)}
-            >
-              Продолжить
-            </button>
-          </>
-        ) : (
-          <>
-            <div className='flex flex-col gap-y-5 mt-11 items-center justify-center'>
-              <div className='relative w-[calc(50%-20px)] min-w-60'>
-                <img src={HandUp} className='absolute left-5 top-[9px]' />
-                <input
-                  type='text'
-                  className='bg-white p-2 pl-12 rounded-full w-full'
-                  placeholder='Никнейм'
-                />
-              </div>
-              <input
-                type='password'
-                className='bg-white p-2 px-5 rounded-full w-[calc(50%-20px)] min-w-60'
-                placeholder='Пароль'
-              />
-              <input
-                type='password'
-                className='bg-white p-2 px-5 rounded-full w-[calc(50%-20px)] min-w-60'
-                placeholder='Подтвердите пароль'
-              />
-              <div className='flex flex-row items-center w-[calc(50%-20px)] min-w-60 gap-5'>
-                <button
-                  className='bg-white text-primary border border-primary font-medium py-1.5 rounded-full flex-1'
-                  onClick={handleSubmit}
-                >
-                  Назад
-                </button>
-                <button
-                  className='bg-primary text-white font-medium py-1.5 rounded-full flex-1'
-                  onClick={handleSubmit}
-                >
-                  Добавить
-                </button>
-              </div>
-            </div>
-          </>
-        )}
-      </Modal>
+      {regions && districts && (
+        <AddUserModal
+          isOpen={isAddModalOpen}
+          onClose={() => setIsAddModalOpen(false)}
+          regions={regions}
+          districts={districts}
+          fetchUsers={fetchUsers}
+        />
+      )}
     </div>
   )
 }

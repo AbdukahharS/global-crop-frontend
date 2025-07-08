@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import ReactDOM from 'react-dom'
-import X from '../assets/icons/X.svg'
+import X from '../../assets/icons/X.svg'
 
 type ModalProps = {
   isOpen: boolean

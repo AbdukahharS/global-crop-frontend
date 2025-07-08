@@ -1,4 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import i18n from 'i18next'
+import { initReactI18next } from 'react-i18next'
+import { Toaster } from 'sonner'
 import ProtectedLayout from './components/ProtectedLayout'
 // Pages
 // import Home from './pages/Home'
@@ -13,6 +16,26 @@ import FarmerMap from './pages/Map/Farmer'
 import Reports from './pages/Reports'
 import Yield from './pages/Yield'
 import Panel from './pages/Panel'
+// Languages
+import uz from './assets/locales/uz.json'
+import ru from './assets/locales/ru.json'
+
+i18n.use(initReactI18next).init({
+  resources: {
+    uz: {
+      translation: uz,
+    },
+    ru: {
+      translation: ru,
+    },
+  },
+  lng: 'uz',
+  fallbackLng: 'uz',
+
+  interpolation: {
+    escapeValue: false,
+  },
+})
 
 function App() {
   return (
@@ -33,6 +56,7 @@ function App() {
         </Route>
         <Route path='/login' element={<Login />} />
       </Routes>
+      <Toaster richColors />
     </BrowserRouter>
   )
 }
