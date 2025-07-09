@@ -8,6 +8,7 @@ import Phone from '../../assets/icons/phone.svg'
 import Envelope from '../../assets/icons/envelope.svg'
 import HandUp from '../../assets/icons/user-hand-up.svg'
 import { useAuth } from '../../store/useAuth'
+import { toast } from 'sonner'
 
 interface Region {
   id: number
@@ -39,7 +40,7 @@ export const AddUserModal = ({
   onClose,
   regions,
   districts,
-  fetchUsers
+  fetchUsers,
 }: AddUserModalProps) => {
   const access_token = useAuth((state) => state.access_token)
   const [isStep2, setIsStep2] = useState(false)
@@ -61,7 +62,8 @@ export const AddUserModal = ({
     )
     setFilteredDistricts(
       districts?.filter(
-        (district) => district.region.toString() === (selectedRegion?.id?.toString() ?? '')
+        (district) =>
+          district.region.toString() === (selectedRegion?.id?.toString() ?? '')
       ) || []
     )
   }, [selectedRegionSoato])
@@ -69,12 +71,12 @@ export const AddUserModal = ({
   const handleSubmit = async () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(email)) {
-      alert('Введите корректный email')
+      toast.warning('Введите корректный email')
       return
     }
 
     if (password !== confirmPassword) {
-      alert('Пароли не совпадают')
+      toast.warning('Пароли не совпадают')
       return
     }
 
@@ -98,12 +100,12 @@ export const AddUserModal = ({
         },
       })
       fetchUsers()
-      alert('Пользователь успешно добавлен')
+      toast.success('Пользователь успешно добавлен')
       setIsStep2(false)
       onClose()
     } catch (err) {
       console.error('Ошибка при добавлении пользователя:', err)
-      alert('Ошибка при добавлении пользователя')
+      toast.error('Ошибка при добавлении пользователя')
     }
   }
 

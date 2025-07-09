@@ -37,6 +37,7 @@ export default function Navbar() {
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng)
+    localStorage.setItem('lang', lng)
     setLangMenuOpen(false)
   }
 
@@ -44,8 +45,16 @@ export default function Navbar() {
     <>
       <div className='fixed bg-[gradient] top-0 left-[300px] w-[calc(100vw-300px)] bg-[linear-gradient(206.02deg,#F8F8F8_72.9%,rgba(248,248,248,0)_100.26%)] h-[171px] z-[9]'></div>
       <nav className='fixed bg-primary top-[30px] left-[340px] w-[calc(100vw-380px)] text-white py-5 px-8 rounded-full z-10 flex items-center justify-between flex-row font-montserrat font-semibold text-[15px]'>
-        <img src={AgrobankLogo} alt='Agrobank Logo' className='hidden xl:block' />
-        <img src={AgrobankLogoSmall} className='xl:hidden' alt='Agrobank Logo' />
+        <img
+          src={AgrobankLogo}
+          alt='Agrobank Logo'
+          className='hidden xl:block'
+        />
+        <img
+          src={AgrobankLogoSmall}
+          className='xl:hidden'
+          alt='Agrobank Logo'
+        />
         <div className='min-w-1/2 flex items-center justify-between gap-4'>
           <div>
             <span className='hidden xl:inline'>Период активности</span>{' '}

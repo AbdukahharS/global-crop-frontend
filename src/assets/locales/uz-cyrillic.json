@@ -1,12 +1,53 @@
 {
   "Sidebar": {
     "statistics": "Статистика",
-    "analysis": "Свод-анализ",
-    "map": "Карта",
+    "analysis": "Таҳлил",
+    "map": "Харита",
     "reports": "Ҳисоботлар",
     "yield": "Ҳосилдорлик",
     "diseases": "Касалликлар",
-    "dronetech": "Дронотехника",
-    "soon": "Тез орада"
+    "dronetech": "Дрон технологияси",
+    "soon": "Тез орада",
+    "panel": "Бошқарув панели"
+  },
+  "Statistics": {
+    "title": "Статистика",
+    "totalSownArea": "Умумий экиш майдони: 30 000 га",
+    "landownersCount": "Ер эгалари сони: 1 025",
+    "registeredLandsCount": "Рўйхатдан ўтган ерлар сони: 6 347",
+    "contoursCount": "Контурлар сони: 9 428",
+    "wellCultivatedFields": "Яхши парваришланган далалар фоизи: 60%",
+    "mediumCultivatedFields": "Ўртача парваришланган далалар фоизи: 25%",
+    "poorlyCultivatedFields": "Ёмон парваришланган далалар фоизи: 10%",
+    "unplantedFields": "Экилмаган далалар фоизи: 5%",
+    "wheat": "Буғдой",
+    "cotton": "Пахта"
+  },
+  "Login": {
+    "globalCrop": "GLOBAL CROP",
+    "loginTitle": "Кириш",
+    "usernamePlaceholder": "Фойдаланувчи номи",
+    "passwordPlaceholder": "Парол",
+    "errorMessage": "Фойдаланувчи номи ёки парол нотўғри!",
+    "continueButton": "Давом этиш",
+    "contactUsButton": "Биз билан боғланинг"
+  },
+  "Reports": {
+    "title": "Ҳисоботлар",
+    "filterButton": "Филтрлар",
+    "filterWellPlanted": "Яхши экилган",
+    "filterPoorlyPlanted": "Ёмон экилган",
+    "filterMediumPlanted": "Ўртача экилган",
+    "regionList": "Вилоятлар рўйхати",
+    "districtList": "Туманлар рўйхати",
+    "farmerInnPlaceholder": "Фермер ИНН ёки кадастр рақами",
+    "searchButton": "Қидириш",
+    "tableId": "ID",
+    "tableName": "Ҳисобот номи",
+    "tableExport": "Экспорт",
+    "downloadFile": "Файлни юклаб олиш",
+    "tashkent": "Тошкент",
+    "samarkand": "Самарқанд",
+    "bukhara": "Бухоро"
   }
 }

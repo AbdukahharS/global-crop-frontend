@@ -19,7 +19,10 @@ import Yield from './pages/Yield'
 import Panel from './pages/Panel'
 // Languages
 import uz from './assets/locales/uz.json'
+import uz_cyrillic from './assets/locales/uz-cyrillic.json'
 import ru from './assets/locales/ru.json'
+
+const defLanguage = localStorage.getItem('lang')
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -29,8 +32,11 @@ i18n.use(initReactI18next).init({
     ru: {
       translation: ru,
     },
+    'uz-cyrillic': {
+      translation: uz_cyrillic
+    }
   },
-  lng: 'uz',
+  lng: defLanguage || 'uz',
   fallbackLng: 'uz',
 
   interpolation: {
