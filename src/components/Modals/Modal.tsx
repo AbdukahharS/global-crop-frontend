@@ -6,9 +6,10 @@ type ModalProps = {
   isOpen: boolean
   onClose: () => void
   children: React.ReactNode
+  sm?: boolean
 }
 
-export const Modal = ({ isOpen, onClose, children }: ModalProps) => {
+export const Modal = ({ isOpen, onClose, children, sm }: ModalProps) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -34,10 +35,14 @@ export const Modal = ({ isOpen, onClose, children }: ModalProps) => {
       onClick={onClose}
     >
       <div
-        className='bg-[#F9F9F9] rounded-[20px] shadow-lg p-14 relative w-10/12 max-w-5xl'
+        className={`bg-[#F9F9F9] rounded-[20px] shadow-lg p-14 relative max-w-5xl ${
+          sm ? 'w-fit min-w-2xs' : 'w-10/12'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
-        <button className='absolute top-8 right-10' onClick={onClose}><img src={X} /></button>
+        <button className='absolute top-8 right-10' onClick={onClose}>
+          <img src={X} />
+        </button>
         {children}
       </div>
     </div>,

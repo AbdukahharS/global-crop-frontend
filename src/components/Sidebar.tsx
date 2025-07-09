@@ -22,11 +22,11 @@ export const Sidebar = () => {
     { name: t('Sidebar.yield'), icon: Cart, href: '/yield' },
     { name: t('Sidebar.diseases'), icon: Virus, href: '/diseases', soon: true },
     { name: t('Sidebar.dronetech'), icon: UFO, href: '/dronetech', soon: true },
-    { name: 'Панель управления', icon: Panel, href: '/panel' },
+    { name: t('Sidebar.panel'), icon: Panel, href: '/panel' },
   ]
   return (
     <aside className='w-[300px] bg-primary text-white h-screen rounded-r-[40px] rounded-br-[40px] px-8 py-9 fixed top-0 left-0'>
-      <div className='flex items-center gap-5 text-[26px] font-bold mb-8'>
+      <div className='flex items-center gap-4 text-[24px] font-bold mb-8'>
         <img src={Logo} alt='Global Crop Logo' /> GLOBAL CROP
       </div>
       <div className='mt-24'>

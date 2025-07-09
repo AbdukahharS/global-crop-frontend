@@ -48,7 +48,7 @@ export const ConfirmModalProvider = ({
   return (
     <ConfirmContext.Provider value={confirm}>
       {children}
-      <Modal isOpen={isOpen} onClose={handleClose}>
+      <Modal isOpen={isOpen} onClose={handleClose} sm>
         <div className='flex flex-col gap-6 text-center'>
           <h2 className='text-2xl font-semibold text-gray-900'>
             {options.title || 'Are you sure?'}

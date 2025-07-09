@@ -36,7 +36,7 @@ interface District {
 }
 
 const Panel = () => {
-  const [selected, setSelected] = useState<number[]>([])
+  const [selected, setSelected] = useState<string[]>([]) // Changed to string[] for usernames
   const [openMenuIndex, setOpenMenuIndex] = useState<number | null>(null)
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false)
   const [users, setUsers] = useState<User[]>([])
@@ -50,12 +50,15 @@ const Panel = () => {
       const res = await api.get('/users/', {
         headers: {
           Authorization: `Bearer ${access_token}`,
-          //   'Accept-Language': i18n.language,
+          // 'Accept-Language': i18n.language,
         },
       })
 
       setUsers(res.data.data)
-    } catch (error) {}
+    } catch (error) {
+      console.error('Error fetching users:', error)
+      toast.error('Failed to fetch users.')
+    }
   }
 
   useEffect(() => {
@@ -76,15 +79,12 @@ const Panel = () => {
     fetchUsers()
   }, [])
 
-  const handleChange = (numb: any) => {
-    const ind = selected.indexOf(numb)
-
-    if (ind === -1) {
-      setSelected([...selected, numb])
+  // Modified handleChange to work with usernames
+  const handleChange = (username: string) => {
+    if (selected.includes(username)) {
+      setSelected(selected.filter((name) => name !== username))
     } else {
-      const newData = selected.filter((_, i) => i !== ind)
-
-      setSelected(newData)
+      setSelected([...selected, username])
     }
   }
 
@@ -97,7 +97,7 @@ const Panel = () => {
 
     const confirmed = await confirm({
       title: 'Это действие необратимо.',
-      description: 'Вы уверены, что хотите удалить пользователя?',
+      description: `Вы уверены, что хотите удалить пользователя ${user.username}?`,
       confirmText: 'Удалить',
       cancelText: 'Отмена',
     })
@@ -114,21 +114,104 @@ const Panel = () => {
       : `/regions/${region?.soato}/users/`
 
     try {
-      const res = await api.delete(url)
+      const res = await api.delete(url, {
+        headers: {
+          Authorization: `Bearer ${access_token}`,
+        },
+      })
 
       if (res.status === 204) {
-        toast.success('Пользователь успешно удален')
+        toast.success(`Пользователь ${user.username} успешно удален`)
         setUsers(users.filter((item) => item.username !== user.username))
+        // Remove from selected if it was selected
+        setSelected(selected.filter((name) => name !== user.username))
       } else {
-        toast.warning(`Неожиданный ответ: ${res.status}`)
+        toast.warning(
+          `Неожиданный ответ при удалении ${user.username}: ${res.status}`
+        )
       }
     } catch (error: any) {
       if (error.response?.status === 404) {
-        toast.error('Пользователь не найден или уже удален')
+        toast.error(`Пользователь ${user.username} не найден или уже удален`)
       } else {
-        toast.error('Произошла ошибка при удалении пользователя')
+        toast.error(
+          `Произошла ошибка при удалении пользователя ${user.username}`
+        )
       }
     }
+  }
+
+  // New function for deleting multiple selected users
+  const handleDeleteSelected = async () => {
+    if (selected.length === 0) {
+      toast.info('Пожалуйста, выберите пользователей для удаления.')
+      return
+    }
+
+    const confirmed = await confirm({
+      title: 'Это действие необратимо.',
+      description: `Вы уверены, что хотите удалить ${selected.length} выбранных пользователей?`,
+      confirmText: 'Удалить',
+      cancelText: 'Отмена',
+    })
+
+    if (!confirmed) return
+
+    let successfulDeletions = 0
+    let failedDeletions = 0
+    const usernamesToDelete = [...selected] // Create a copy to avoid issues during async operations
+
+    for (const username of usernamesToDelete) {
+      const user = users.find((u) => u.username === username)
+      if (user) {
+        const region = regions.find((r) => r.id === user.region_id)
+        const district = districts.find((d) => d.id === user.district_id)
+
+        const url = user.district_id
+          ? `/regions/${region?.soato}/districts/${district?.soato}/users/`
+          : `/regions/${region?.soato}/users/`
+
+        try {
+          const res = await api.delete(url, {
+            headers: {
+              Authorization: `Bearer ${access_token}`,
+            },
+          })
+          if (res.status === 204) {
+            successfulDeletions++
+            // Remove the user from the local state immediately upon success
+            setUsers((prevUsers) =>
+              prevUsers.filter((u) => u.username !== username)
+            )
+          } else {
+            failedDeletions++
+            toast.warning(
+              `Неожиданный ответ при удалении ${username}: ${res.status}`
+            )
+          }
+        } catch (error: any) {
+          failedDeletions++
+          if (error.response?.status === 404) {
+            toast.error(`Пользователь ${username} не найден или уже удален`)
+          } else {
+            toast.error(
+              `Произошла ошибка при удалении пользователя ${username}`
+            )
+          }
+        }
+      } else {
+        failedDeletions++
+        toast.error(`Пользователь ${username} не найден в списке.`)
+      }
+    }
+
+    if (successfulDeletions > 0) {
+      toast.success(`${successfulDeletions} пользователей успешно удалено.`)
+    }
+    if (failedDeletions > 0) {
+      toast.error(`${failedDeletions} пользователей не удалось удалить.`)
+    }
+    setSelected([]) // Clear selected after deletion attempt
   }
 
   return (
@@ -146,7 +229,11 @@ const Panel = () => {
           <button className='bg-white border border-primary py-3 px-14 rounded-full text-primary font-semibold'>
             Деактивировать
           </button>
-          <button className=' bg-red-500/10 py-3 px-14 rounded-full text-red-500 font-semibold flex flex-row items-center gap-2'>
+          {/* Connect to handleDeleteSelected */}
+          <button
+            className=' bg-red-500/10 py-3 px-14 rounded-full text-red-500 font-semibold flex flex-row items-center gap-2'
+            onClick={handleDeleteSelected}
+          >
             <img src={Trash} />
             Удалить
           </button>
@@ -161,24 +248,28 @@ const Panel = () => {
       <div className='flex flex-col gap-7 mt-10'>
         {users?.map((item, ind) => (
           <div
-            key={ind}
+            key={item.username} // Use username as key for better stability
             className='border border-primary py-5 px-8 rounded-full flex flex-row justify-between items-center'
           >
             <span className='relative w-5 h-5'>
               <input
                 type='checkbox'
-                name='region'
-                checked={selected.includes(ind)}
-                onChange={() => handleChange(ind)}
+                name='user_selection'
+                checked={selected.includes(item.username)} // Check based on username
+                onChange={() => handleChange(item.username)} // Pass username to handleChange
                 className='appearance-none w-full h-full rounded-full border-2 border-primary checked:border-primary checked:bg-white cursor-pointer'
               />
               <span
                 className={`
-                      pointer-events-none absolute top-1/2 left-1/2 w-2.5 h-2.5
-                      rounded-full bg-primary transform -translate-x-1/2 -translate-y-1/2
-                      transition-opacity duration-200 ease-in-out
-                      ${selected.includes(ind) ? 'opacity-100' : 'opacity-0'}
-                    `}
+                    pointer-events-none absolute top-1/2 left-1/2 w-2.5 h-2.5
+                    rounded-full bg-primary transform -translate-x-1/2 -translate-y-1/2
+                    transition-opacity duration-200 ease-in-out
+                    ${
+                      selected.includes(item.username)
+                        ? 'opacity-100'
+                        : 'opacity-0'
+                    }
+                  `}
               />
             </span>
             <span className='text-xl font-semibold'>
