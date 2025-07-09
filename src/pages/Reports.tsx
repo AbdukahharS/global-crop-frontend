@@ -1,10 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import ChevronDown from '../assets/icons/chevron-down.svg'
 import Dropdown from '../components/Dropdown'
 import Document from '../assets/icons/reports-color.svg'
 import ChevronRightWhite from '../assets/icons/chevron-right-white.svg'
-import { useTranslation } from 'react-i18next'
+import type { Region, District } from '../types'
+import api from '../api/axios'
+import { toast } from 'sonner'
 
 const Reports = () => {
   const { t } = useTranslation()
@@ -14,21 +17,49 @@ const Reports = () => {
   const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null)
+  const [regions, setRegions] = useState<Region[]>([])
+  const [districts, setDistricts] = useState<District[]>([])
 
   const handleClick = () => {
     navigate('/statistics/crops/farmer')
   }
 
-  const regions = [
-    t('Reports.tashkent'),
-    t('Reports.samarkand'),
-    t('Reports.bukhara'),
-  ]
   const filters = [
     t('Reports.filterWellPlanted'),
     t('Reports.filterPoorlyPlanted'),
     t('Reports.filterMediumPlanted'),
   ]
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const regionsRes = await api('/regions')
+
+        setRegions(regionsRes.data.data)
+      } catch (error: any) {
+        console.error(error)
+        toast.error(error?.message || error)
+      }
+    }
+
+    fetchData()
+  }, [])
+
+  useEffect(() => {
+    const fetchDistricts = async (region_soato: string) => {
+      try {
+        const regionsRes = await api(`/regions/${region_soato}/districts`)
+
+        setDistricts(regionsRes.data.data)
+      } catch (error: any) {
+        console.error(error)
+        toast.error(error?.message || error)
+      }
+    }
+    if (selectedRegion) {
+      fetchDistricts(selectedRegion)
+    }
+  }, [selectedRegion])
 
   return (
     <div className='pb-20'>
@@ -75,9 +106,11 @@ const Reports = () => {
           </button>
           <Dropdown
             openDropdown={openDropdown}
-            regions={regions}
-            setSelectedRegion={setSelectedRegion}
-            selectedRegion={selectedRegion}
+            data={regions}
+            setSelectedValue={setSelectedRegion}
+            selectedValue={selectedRegion}
+            title='name'
+            value='soato'
           />
         </div>
         <div className='flex flex-col gap-3'>
@@ -103,9 +136,11 @@ const Reports = () => {
           </button>
           <Dropdown
             openDropdown={openDistrictDropdown}
-            regions={regions} // Assuming districts are also from the same list for now, or you'd fetch based on selectedRegion
-            setSelectedRegion={setSelectedDistrict}
-            selectedRegion={selectedDistrict}
+            data={districts}
+            setSelectedValue={setSelectedDistrict}
+            selectedValue={selectedDistrict}
+            title='name'
+            value='soato'
           />
         </div>
         <input
@@ -120,7 +155,7 @@ const Reports = () => {
           {t('Reports.searchButton')}
         </button>
       </div>
-      <div className='bg-white rounded-[40px] p-6'>
+      <div className='bg-white rounded-[40px] p-6 mt-8'>
         <div className='border border-primary rounded-[30px] py-8 px-7 flex flex-col gap-3'>
           <div className='flex flex-row items-center mb-4 gap-3'>
             <div className='w-60 py-4 border border-primary text-center rounded-xl'>

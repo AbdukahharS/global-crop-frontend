@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ResponsiveContainer,
   AreaChart,
@@ -12,8 +12,9 @@ import ChevronDown from '../assets/icons/chevron-down.svg'
 import Dropdown from '../components/Dropdown'
 import YieldIcon from '../assets/icons/cart-color.svg'
 import Scanner from '../assets/icons/scanner-color.svg'
-
-const regions = ['Ташкент', 'Самарканд', 'Бухара']
+import type { Region, District } from '../types'
+import { toast } from 'sonner'
+import api from '../api/axios'
 
 const dataArea = [
   { name: 'Январь', value: 532000 },
@@ -31,18 +32,18 @@ const dataArea = [
 ]
 
 const months = [
-  'Январь',
-  'Февраль',
-  'Март',
-  'Апрель',
-  'Май',
-  'Июнь',
-  'Июль',
-  'Август',
-  'Сентябрь',
-  'Октябрь',
-  'Ноябрь',
-  'Декабрь',
+  { month: 'Январь' },
+  { month: 'Февраль' },
+  { month: 'Март' },
+  { month: 'Апрель' },
+  { month: 'Май' },
+  { month: 'Июнь' },
+  { month: 'Июль' },
+  { month: 'Август' },
+  { month: 'Сентябрь' },
+  { month: 'Октябрь' },
+  { month: 'Ноябрь' },
+  { month: 'Декабрь' },
 ]
 
 function formatNumberShort(value: number): string {
@@ -64,6 +65,39 @@ const Yield = () => {
   const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null)
+  const [regions, setRegions] = useState<Region[]>([])
+  const [districts, setDistricts] = useState<District[]>([])
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const regionsRes = await api('/regions')
+
+        setRegions(regionsRes.data.data)
+      } catch (error: any) {
+        console.error(error)
+        toast.error(error?.message || error)
+      }
+    }
+
+    fetchData()
+  }, [])
+
+  useEffect(() => {
+    const fetchDistricts = async (region_soato: string) => {
+      try {
+        const regionsRes = await api(`/regions/${region_soato}/districts`)
+
+        setDistricts(regionsRes.data.data)
+      } catch (error: any) {
+        console.error(error)
+        toast.error(error?.message || error)
+      }
+    }
+    if (selectedRegion) {
+      fetchDistricts(selectedRegion)
+    }
+  }, [selectedRegion])
 
   return (
     <div className='pb-20'>
@@ -90,9 +124,11 @@ const Yield = () => {
           </button>
           <Dropdown
             openDropdown={openDropdown}
-            regions={regions}
-            setSelectedRegion={setSelectedRegion}
-            selectedRegion={selectedRegion}
+            data={regions}
+            setSelectedValue={setSelectedRegion}
+            selectedValue={selectedRegion}
+            title='name'
+            value='soat0'
           />
         </div>
         <div className='flex flex-col gap-3'>
@@ -118,9 +154,11 @@ const Yield = () => {
           </button>
           <Dropdown
             openDropdown={openDistrictDropdown}
-            regions={regions}
-            setSelectedRegion={setSelectedDistrict}
-            selectedRegion={selectedDistrict}
+            data={districts}
+            setSelectedValue={setSelectedDistrict}
+            selectedValue={selectedDistrict}
+            value='soato'
+            title='name'
           />
         </div>
       </div>
@@ -170,9 +208,11 @@ const Yield = () => {
           </button>
           <Dropdown
             openDropdown={openDropdown}
-            regions={['2023', '2024', '2025']}
-            setSelectedRegion={setSelectedRegion}
-            selectedRegion={selectedRegion}
+            data={[{ year: '2023' }, { year: '2024' }, { year: '2025' }]}
+            setSelectedValue={setSelectedRegion}
+            selectedValue={selectedRegion}
+            title='year'
+            value='year'
           />
         </div>
         <div className='flex flex-col gap-3'>
@@ -190,9 +230,11 @@ const Yield = () => {
           </button>
           <Dropdown
             openDropdown={openDropdown}
-            regions={months}
-            setSelectedRegion={setSelectedRegion}
-            selectedRegion={selectedRegion}
+            data={months}
+            setSelectedValue={setSelectedRegion}
+            selectedValue={selectedRegion}
+            title='month'
+            value='month'
           />
         </div>
       </div>

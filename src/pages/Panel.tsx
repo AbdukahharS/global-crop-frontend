@@ -7,6 +7,7 @@ import api from '../api/axios'
 import { AddUserModal } from '../components/Modals/AddUserModal'
 import { useAuth } from '../store/useAuth'
 import { useConfirm } from '../components/Modals/ConfirmModalProvider'
+import type { Region, District } from '../types'
 
 interface User {
   first_name: string
@@ -16,23 +17,6 @@ interface User {
   region_id: number
   username: string
   district_id: number | null
-}
-
-interface Region {
-  id: number
-  name: string
-  soato: string
-  area: number
-  cad_fix: string
-}
-
-interface District {
-  id: number
-  name: string
-  soato: string
-  area: number
-  cad_fix: string
-  region: number
 }
 
 const Panel = () => {
