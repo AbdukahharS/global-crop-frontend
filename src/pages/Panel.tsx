@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
+import { toast } from 'sonner'
 import Widget from '../assets/icons/widget-color.svg'
 import Trash from '../assets/icons/trash.svg'
 import Dots from '../assets/icons/three-dot.svg'
 import api from '../api/axios'
 import { AddUserModal } from '../components/Modals/AddUserModal'
 import { useAuth } from '../store/useAuth'
-import { toast } from 'sonner'
+import { useConfirm } from '../components/Modals/ConfirmModalProvider'
 
 interface User {
   first_name: string
@@ -14,7 +15,7 @@ interface User {
   email: string
   region_id: number
   username: string
-  district_id: string | null
+  district_id: number | null
 }
 
 interface Region {
@@ -42,6 +43,7 @@ const Panel = () => {
   const access_token = useAuth((state) => state.access_token)
   const [regions, setRegions] = useState<Region[]>([])
   const [districts, setDistricts] = useState<District[]>([])
+  const confirm = useConfirm()
 
   const fetchUsers = async () => {
     try {
@@ -88,6 +90,45 @@ const Panel = () => {
 
   const toggleMenu = (index: number) => {
     setOpenMenuIndex((prev) => (prev === index ? null : index))
+  }
+
+  const handleDelete = async (user: User) => {
+    setOpenMenuIndex(null)
+
+    const confirmed = await confirm({
+      title: 'Это действие необратимо.',
+      description: 'Вы уверены, что хотите удалить пользователя?',
+      confirmText: 'Удалить',
+      cancelText: 'Отмена',
+    })
+
+    if (!confirmed) return
+
+    const region = regions.find((region) => region.id === user.region_id)
+    const district = districts.find(
+      (district) => district.id === user.district_id
+    )
+
+    const url = user.district_id
+      ? `/regions/${region?.soato}/districts/${district?.soato}/users/`
+      : `/regions/${region?.soato}/users/`
+
+    try {
+      const res = await api.delete(url)
+
+      if (res.status === 204) {
+        toast.success('Пользователь успешно удален')
+        setUsers(users.filter((item) => item.username !== user.username))
+      } else {
+        toast.warning(`Неожиданный ответ: ${res.status}`)
+      }
+    } catch (error: any) {
+      if (error.response?.status === 404) {
+        toast.error('Пользователь не найден или уже удален')
+      } else {
+        toast.error('Произошла ошибка при удалении пользователя')
+      }
+    }
   }
 
   return (
@@ -150,16 +191,14 @@ const Panel = () => {
             <span className='text-lg font-medium text-primary'>
               {item.email}
             </span>
-            <span className='text-lg font-medium'>
-              {
-                regions.find((region: any) => region.id === item.region_id)
-                  ?.name
-              }
+            <span className='text-lg font-medium min-w-44 text-center'>
+              {regions.find((region: any) => region.id === item.region_id)
+                ?.name || ''}
               {item.district_id
                 ? '-' +
-                  districts.find(
+                  (districts.find(
                     (district: any) => district.id === item.district_id
-                  )?.name
+                  )?.name || '')
                 : ''}
             </span>
             <div className='relative'>
@@ -175,7 +214,10 @@ const Panel = () => {
                   <button className='w-full text-left px-4 py-2 hover:bg-gray-100 border-b border-primary text-primary font-medium'>
                     Деактивировать
                   </button>
-                  <button className='w-full text-left px-4 py-2 hover:bg-gray-100 text-red-500 font-medium'>
+                  <button
+                    className='w-full text-left px-4 py-2 hover:bg-gray-100 text-red-500 font-medium'
+                    onClick={() => handleDelete(item)}
+                  >
                     Удалить
                   </button>
                 </div>
