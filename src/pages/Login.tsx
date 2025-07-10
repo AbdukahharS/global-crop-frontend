@@ -5,18 +5,27 @@ import LogoColor from '../assets/global-crop-logo-color.svg'
 import AgrobankLogo from '../assets/agrobank-logo-green.png'
 import ShieldStar from '../assets/icons/shield-star.svg'
 import Danger from '../assets/icons/danger-circle.svg'
+import { useTranslation } from 'react-i18next'
 
 const Login = () => {
+  const { t } = useTranslation()
   const [error, setError] = useState(false)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const login = useAuth((state) => state.login)
   const navigate = useNavigate()
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
+    setError(false)
+
     if (username && password) {
-      login()
-      navigate('/')
+      const success = await login({ username, password })
+
+      if (success) {
+        navigate('/')
+      } else {
+        setError(true)
+      }
     } else {
       setError(true)
     }
@@ -27,15 +36,17 @@ const Login = () => {
       <div>
         <div className='flex flex-row items-center justify-center gap-5'>
           <img src={LogoColor} alt='Global Crop Logo' />
-          <h1 className='text-primary font-bold text-[32px]'>GLOBAL CROP</h1>
+          <h1 className='text-primary font-bold text-[32px]'>
+            {t('Login.globalCrop')}
+          </h1>
         </div>
         <h2 className='text-primary font-semibold text-2xl text-center mt-[50px] mb-[30px]'>
-          Вход
+          {t('Login.loginTitle')}
         </h2>
         <form>
           <input
             type='text'
-            placeholder='Username'
+            placeholder={t('Login.usernamePlaceholder')}
             className='w-md bg-white py-3 px-7 rounded-4xl block'
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -43,7 +54,7 @@ const Login = () => {
           />
           <input
             type='password'
-            placeholder='Пароль'
+            placeholder={t('Login.passwordPlaceholder')}
             className='w-md bg-white py-3 px-7 rounded-4xl mt-5'
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -52,7 +63,7 @@ const Login = () => {
           {error && (
             <div className='flex flex-row items-center gap-1.5 text-red-600 text-sm mt-3.5'>
               <img src={Danger} alt='Danger' />
-              Неверный пароль или username !
+              {t('Login.errorMessage')}
             </div>
           )}
           <button
@@ -60,7 +71,7 @@ const Login = () => {
             onClick={handleLogin}
             className='w-3xs bg-primary rounded-4xl text-white py-[7px] block mx-auto mt-[50px]'
           >
-            Продолжить
+            {t('Login.continueButton')}
           </button>
         </form>
         <img src={AgrobankLogo} alt='Agrobank Logo' className='mx-auto mt-64' />
@@ -71,7 +82,7 @@ const Login = () => {
       <div className='w-[1px] h-[1px] bg-primary shadow-[0px_-15px_200px_130px_#2E7D32] bottom-[92px] absolute left-[4vw]'></div>
       <button className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary absolute bottom-28 right-28'>
         <img src={ShieldStar} alt='Shield Star' />
-        Связаться с нами
+        {t('Login.contactUsButton')}
       </button>
     </div>
   )

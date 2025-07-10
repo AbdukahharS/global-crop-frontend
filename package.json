@@ -11,9 +11,14 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",
+    "axios": "^1.10.0",
+    "i18next": "^25.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "react-i18next": "^15.5.3",
     "react-router-dom": "^7.6.2",
+    "recharts": "^3.0.2",
+    "sonner": "^2.0.6",
     "tailwindcss": "^4.1.11",
     "zustand": "^5.0.6"
   },

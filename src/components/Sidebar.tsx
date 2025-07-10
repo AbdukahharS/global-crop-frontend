@@ -4,25 +4,29 @@ import PieChart from '../assets/icons/pie-chart.svg'
 import BarChart from '../assets/icons/bar-chart.svg'
 import Cart from '../assets/icons/cart.svg'
 import Document from '../assets/icons/document.svg'
-import Layers from '../assets/icons/layers.svg'
+// import Layers from '../assets/icons/layers.svg'
 import UFO from '../assets/icons/ufo.svg'
 import Virus from '../assets/icons/virus.svg'
 import Map from '../assets/icons/map.svg'
+import Panel from '../assets/icons/widget.svg'
+import { useTranslation } from "react-i18next";
 
 export const Sidebar = () => {
+  const { t } = useTranslation();
   const links = [
-    { name: 'Статистика', icon: PieChart, href: '/statistics' },
-    { name: 'Анализ', icon: BarChart, href: '/analysis' },
-    { name: 'Карта', icon: Map, href: '/map' },
-    { name: 'SWOT-анализ', icon: Layers, href: '/swot-analysis' },
-    { name: 'Отчёты', icon: Document, href: '/reports' },
-    { name: 'Урожайность', icon: Cart, href: '/yield' },
-    { name: 'Заболевания', icon: Virus, href: '/diseases', soon: true },
-    { name: 'Дронотехника', icon: UFO, href: '/dronetech', soon: true },
+    { name: t('Sidebar.statistics'), icon: PieChart, href: '/statistics' },
+    { name: t('Sidebar.analysis'), icon: BarChart, href: '/analysis' },
+    { name: t('Sidebar.map'), icon: Map, href: '/map' },
+    // { name: 'SWOT-анализ', icon: Layers, href: '/swot-analysis' },
+    { name: t('Sidebar.reports'), icon: Document, href: '/reports' },
+    { name: t('Sidebar.yield'), icon: Cart, href: '/yield' },
+    { name: t('Sidebar.diseases'), icon: Virus, href: '/diseases', soon: true },
+    { name: t('Sidebar.dronetech'), icon: UFO, href: '/dronetech', soon: true },
+    { name: t('Sidebar.panel'), icon: Panel, href: '/panel' },
   ]
   return (
-    <aside className='w-[345px] bg-primary text-white h-screen rounded-r-[40px] rounded-br-[40px] px-8 py-9 fixed top-0 left-0'>
-      <div className='flex items-center gap-5 text-[26px] font-bold mb-8'>
+    <aside className='w-[300px] bg-primary text-white h-screen rounded-r-[40px] rounded-br-[40px] px-8 py-9 fixed top-0 left-0'>
+      <div className='flex items-center gap-4 text-[24px] font-bold mb-8'>
         <img src={Logo} alt='Global Crop Logo' /> GLOBAL CROP
       </div>
       <div className='mt-24'>
@@ -43,7 +47,7 @@ export const Sidebar = () => {
             {link.name}
             {link.soon && (
               <div className='absolute right-0 top-0 -translate-y-[10px] translate-x-[42px] text-[10px] font-semibold bg-accent/50 text-white py-0.5 px-2.5 rounded-full'>
-                Скоро
+                {t('Sidebar.soon')}
               </div>
             )}
           </Link>

@@ -11,7 +11,7 @@ export default function ProtectedLayout() {
       <Sidebar />
       <main>
         <Navbar />
-        <section className='ml-[345px] pl-10 pr-6'>
+        <section className='ml-[300px] pl-10 pr-6'>
           <Outlet />
         </section>
       </main>
