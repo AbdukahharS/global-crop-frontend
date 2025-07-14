@@ -5,32 +5,7 @@ const api = axios.create({
   baseURL: 'https://global-crop.a-bro.uz/api/v1',
 })
 
-// Add interceptor
-api.interceptors.response.use(
-  (response) => response,
-  async (error) => {
-    const originalRequest = error.config
-
-    // If 401 and not already retried
-    if (error.response?.status === 401 && !originalRequest._retry) {
-      originalRequest._retry = true
-
-      const success = await useAuth.getState().refreshToken()
-
-      if (success) {
-        const token = useAuth.getState().access_token
-        if (token) {
-          originalRequest.headers['Authorization'] = `Bearer ${token}`
-          return api(originalRequest)
-        }
-      }
-    }
-
-    return Promise.reject(error)
-  }
-)
-
-// Add access token to requests
+// Attach token to each request
 api.interceptors.request.use((config) => {
   const token = useAuth.getState().access_token
   if (token) {
@@ -38,5 +13,45 @@ api.interceptors.request.use((config) => {
   }
   return config
 })
+
+// Handle 401 responses
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const originalRequest = error.config
+    const auth = useAuth.getState()
+
+    // === If the failed request IS the refresh token request ===
+    if (
+      error.response?.status === 401 &&
+      originalRequest?.url?.includes('/token/refresh')
+    ) {
+      // Prevent infinite loop
+      console.warn('Refresh token is invalid or expired. Logging out.')
+      auth.logout()
+      return Promise.reject(error)
+    }
+
+    // === Handle normal token refresh ===
+    if (error.response?.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true
+
+      const success = await auth.refreshToken()
+
+      if (success) {
+        const token = auth.access_token
+        if (token) {
+          originalRequest.headers['Authorization'] = `Bearer ${token}`
+          return api(originalRequest)
+        }
+      } else {
+        // Failed to refresh → logout
+        auth.logout()
+      }
+    }
+
+    return Promise.reject(error)
+  }
+)
 
 export default api

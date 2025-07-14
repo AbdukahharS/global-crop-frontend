@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   PieChart,
@@ -21,8 +21,9 @@ import ChevronDown from '../../assets/icons/chevron-down.svg'
 import ShieldStar from '../../assets/icons/shield-star-blue.svg'
 import FarmerImg from '../../assets/farmer.png'
 import Scanner from '../../assets/icons/scanner-color.svg'
-
-const regions = ['Ташкент', 'Самарканд', 'Бухара']
+import type { Region, District } from '../../types'
+import api from '../../api/axios'
+import { toast } from 'sonner'
 
 const data = [
   { name: 'Кукуруза', value: 33 },
@@ -31,33 +32,33 @@ const data = [
 ]
 
 const dataArea = [
-  { name: "Январь", value: 532000 },
-  { name: "Февраль", value: 2874000 },
-  { name: "Март", value: 948300 },
-  { name: "Апрель", value: 7312000 },
-  { name: "Май", value: 1245000 },
-  { name: "Июнь", value: 8640000 },
-  { name: "Июль", value: 675000 },
-  { name: "Август", value: 4592000 },
-  { name: "Сентябрь", value: 1098000 },
-  { name: "Октябрь", value: 3850000 },
-  { name: "Ноябрь", value: 276300 },
-  { name: "Декабрь", value: 9172000 },
+  { name: 'Январь', value: 532000 },
+  { name: 'Февраль', value: 2874000 },
+  { name: 'Март', value: 948300 },
+  { name: 'Апрель', value: 7312000 },
+  { name: 'Май', value: 1245000 },
+  { name: 'Июнь', value: 8640000 },
+  { name: 'Июль', value: 675000 },
+  { name: 'Август', value: 4592000 },
+  { name: 'Сентябрь', value: 1098000 },
+  { name: 'Октябрь', value: 3850000 },
+  { name: 'Ноябрь', value: 276300 },
+  { name: 'Декабрь', value: 9172000 },
 ]
 
 const months = [
-  'Январь',
-  'Февраль',
-  'Март',
-  'Апрель',
-  'Май',
-  'Июнь',
-  'Июль',
-  'Август',
-  'Сентябрь',
-  'Октябрь',
-  'Ноябрь',
-  'Декабрь',
+  { month: 'Январь' },
+  { month: 'Февраль' },
+  { month: 'Март' },
+  { month: 'Апрель' },
+  { month: 'Май' },
+  { month: 'Июнь' },
+  { month: 'Июль' },
+  { month: 'Август' },
+  { month: 'Сентябрь' },
+  { month: 'Октябрь' },
+  { month: 'Ноябрь' },
+  { month: 'Декабрь' },
 ]
 
 const COLORS = ['#62D3FE', '#E4FF19', '#529DFF']
@@ -82,10 +83,44 @@ const Farmer = () => {
   const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null)
+  const [regions, setRegions] = useState<Region[]>([])
+  const [districts, setDistricts] = useState<District[]>([])
 
   const handleClick = () => {
     navigate('/statistics/crops/farmer')
   }
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const regionsRes = await api('/regions')
+
+        setRegions(regionsRes.data.data)
+      } catch (error: any) {
+        console.error(error)
+        toast.error(error?.message || error)
+      }
+    }
+
+    fetchData()
+  }, [])
+
+  useEffect(() => {
+    const fetchDistricts = async (region_soato: string) => {
+      try {
+        const regionsRes = await api(`/regions/${region_soato}/districts`)
+
+        setDistricts(regionsRes.data.data)
+      } catch (error: any) {
+        console.error(error)
+        toast.error(error?.message || error)
+      }
+    }
+    if (selectedRegion) {
+      fetchDistricts(selectedRegion)
+    }
+  }, [selectedRegion])
+
   return (
     <div className='pb-20'>
       <div className='flex flex-row items-center gap-5 font-montserrat font-bold text-primary text-2xl'>
@@ -119,9 +154,11 @@ const Farmer = () => {
           </button>
           <Dropdown
             openDropdown={openDropdown}
-            regions={regions}
-            setSelectedRegion={setSelectedRegion}
-            selectedRegion={selectedRegion}
+            data={regions}
+            setSelectedValue={setSelectedRegion}
+            selectedValue={selectedRegion}
+            title='name'
+            value='soato'
           />
         </div>
         <div className='flex flex-col gap-3'>
@@ -147,9 +184,11 @@ const Farmer = () => {
           </button>
           <Dropdown
             openDropdown={openDistrictDropdown}
-            regions={regions}
-            setSelectedRegion={setSelectedDistrict}
-            selectedRegion={selectedDistrict}
+            data={districts}
+            setSelectedValue={setSelectedDistrict}
+            selectedValue={selectedDistrict}
+            title='name'
+            value='soato'
           />
         </div>
         <input
@@ -237,9 +276,11 @@ const Farmer = () => {
           </button>
           <Dropdown
             openDropdown={openDropdown}
-            regions={['2023', '2024', '2025']}
-            setSelectedRegion={setSelectedRegion}
-            selectedRegion={selectedRegion}
+            data={[{ year: '2023' }, { year: '2024' }, { year: '2025' }]}
+            setSelectedValue={setSelectedRegion}
+            selectedValue={selectedRegion}
+            title='year'
+            value='year'
           />
         </div>
         <div className='flex flex-col gap-3'>
@@ -257,9 +298,11 @@ const Farmer = () => {
           </button>
           <Dropdown
             openDropdown={openDropdown}
-            regions={months}
-            setSelectedRegion={setSelectedRegion}
-            selectedRegion={selectedRegion}
+            data={months}
+            setSelectedValue={setSelectedRegion}
+            selectedValue={selectedRegion}
+            title='month'
+            value='month'
           />
         </div>
       </div>

@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
 import PieChart from '../../assets/icons/pie-chart-color.svg'
 import ChevronRight from '../../assets/icons/chevron-right.svg'
 import ChevronDown from '../../assets/icons/chevron-down.svg'
 import Dropdown from '../../components/Dropdown'
-
-const regions = ['Ташкент', 'Самарканд', 'Бухара']
+import type { Region, District } from '../../types'
+import api from '../../api/axios'
 
 const Crops = () => {
   const navigate = useNavigate()
@@ -13,10 +14,43 @@ const Crops = () => {
   const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null)
+  const [regions, setRegions] = useState<Region[]>([])
+  const [districts, setDistricts] = useState<District[]>([])
 
   const handleClick = () => {
     navigate('/statistics/crops/farmer')
   }
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const regionsRes = await api('/regions')
+
+        setRegions(regionsRes.data.data)
+      } catch (error: any) {
+        console.error(error)
+        toast.error(error?.message || error)
+      }
+    }
+
+    fetchData()
+  }, [])
+
+  useEffect(() => {
+    const fetchDistricts = async (region_soato: string) => {
+      try {
+        const regionsRes = await api(`/regions/${region_soato}/districts`)
+
+        setDistricts(regionsRes.data.data)
+      } catch (error: any) {
+        console.error(error)
+        toast.error(error?.message || error)
+      }
+    }
+    if (selectedRegion) {
+      fetchDistricts(selectedRegion)
+    }
+  }, [selectedRegion])
 
   return (
     <div className='pb-20'>
@@ -49,9 +83,11 @@ const Crops = () => {
           </button>
           <Dropdown
             openDropdown={openDropdown}
-            regions={regions}
-            setSelectedRegion={setSelectedRegion}
-            selectedRegion={selectedRegion}
+            data={regions}
+            value='soato'
+            title='name'
+            setSelectedValue={setSelectedRegion}
+            selectedValue={selectedRegion}
           />
         </div>
         <div className='flex flex-col gap-3'>
@@ -77,9 +113,11 @@ const Crops = () => {
           </button>
           <Dropdown
             openDropdown={openDistrictDropdown}
-            regions={regions}
-            setSelectedRegion={setSelectedDistrict}
-            selectedRegion={selectedDistrict}
+            data={districts}
+            title='name'
+            value='soato'
+            setSelectedValue={setSelectedDistrict}
+            selectedValue={selectedDistrict}
           />
         </div>
         <input
@@ -87,7 +125,12 @@ const Crops = () => {
           className='py-[9px] border bg-white rounded-4xl px-7 font-medium border-primary text-primary min-w-sm'
           placeholder='ИНН  Фермера или кадастровый номер'
         />
-        <button className='bg-accent py-2.5 text-white rounded-full px-10 font-semibold' onClick={handleClick}>Поиск</button>
+        <button
+          className='bg-accent py-2.5 text-white rounded-full px-10 font-semibold'
+          onClick={handleClick}
+        >
+          Поиск
+        </button>
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-11'></div>
     </div>
