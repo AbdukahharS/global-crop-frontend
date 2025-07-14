@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { toast } from 'sonner'
 import {
   ResponsiveContainer,
   AreaChart,
@@ -12,9 +13,8 @@ import ChevronDown from '../assets/icons/chevron-down.svg'
 import Dropdown from '../components/Dropdown'
 import YieldIcon from '../assets/icons/cart-color.svg'
 import Scanner from '../assets/icons/scanner-color.svg'
-import type { Region, District } from '../types'
-import { toast } from 'sonner'
 import api from '../api/axios'
+import type { Region, District } from '../types'
 
 const dataArea = [
   { name: 'Январь', value: 532000 },
@@ -26,7 +26,7 @@ const dataArea = [
   { name: 'Июль', value: 675000 },
   { name: 'Август', value: 4592000 },
   { name: 'Сентябрь', value: 1098000 },
-  { name: 'Октябрь', value: 3850000 },
+  { name: 'Октябрь', value: 3850000 }, 
   { name: 'Ноябрь', value: 276300 },
   { name: 'Декабрь', value: 9172000 },
 ]

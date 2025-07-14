@@ -8,6 +8,7 @@ import { AddUserModal } from '../components/Modals/AddUserModal'
 import { useAuth } from '../store/useAuth'
 import { useConfirm } from '../components/Modals/ConfirmModalProvider'
 import type { Region, District } from '../types'
+import Loader from '../components/Loader'
 
 interface User {
   first_name: string
@@ -20,16 +21,18 @@ interface User {
 }
 
 const Panel = () => {
-  const [selected, setSelected] = useState<string[]>([]) // Changed to string[] for usernames
+  const [selected, setSelected] = useState<string[]>([])
   const [openMenuIndex, setOpenMenuIndex] = useState<number | null>(null)
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false)
   const [users, setUsers] = useState<User[]>([])
   const access_token = useAuth((state) => state.access_token)
   const [regions, setRegions] = useState<Region[]>([])
   const [districts, setDistricts] = useState<District[]>([])
+  const [loading, setLoading] = useState<boolean>(false)
   const confirm = useConfirm()
 
   const fetchUsers = async () => {
+    setLoading(true)
     try {
       const res = await api.get('/users/', {
         headers: {
@@ -42,6 +45,8 @@ const Panel = () => {
     } catch (error) {
       console.error('Error fetching users:', error)
       toast.error('Failed to fetch users.')
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -230,21 +235,24 @@ const Panel = () => {
         </button>
       </div>
       <div className='flex flex-col gap-7 mt-10'>
-        {users?.map((item, ind) => (
-          <div
-            key={item.username} // Use username as key for better stability
-            className='border border-primary py-5 px-8 rounded-full flex flex-row justify-between items-center'
-          >
-            <span className='relative w-5 h-5'>
-              <input
-                type='checkbox'
-                name='user_selection'
-                checked={selected.includes(item.username)} // Check based on username
-                onChange={() => handleChange(item.username)} // Pass username to handleChange
-                className='appearance-none w-full h-full rounded-full border-2 border-primary checked:border-primary checked:bg-white cursor-pointer'
-              />
-              <span
-                className={`
+        {loading ? (
+          <Loader size={52} className='mx-auto mt-10' />
+        ) : users.length ? (
+          users?.map((item, ind) => (
+            <div
+              key={item.username} // Use username as key for better stability
+              className='border border-primary py-5 px-8 rounded-full flex flex-row justify-between items-center'
+            >
+              <span className='relative w-5 h-5'>
+                <input
+                  type='checkbox'
+                  name='user_selection'
+                  checked={selected.includes(item.username)} // Check based on username
+                  onChange={() => handleChange(item.username)} // Pass username to handleChange
+                  className='appearance-none w-full h-full rounded-full border-2 border-primary checked:border-primary checked:bg-white cursor-pointer'
+                />
+                <span
+                  className={`
                     pointer-events-none absolute top-1/2 left-1/2 w-2.5 h-2.5
                     rounded-full bg-primary transform -translate-x-1/2 -translate-y-1/2
                     transition-opacity duration-200 ease-in-out
@@ -254,52 +262,57 @@ const Panel = () => {
                         : 'opacity-0'
                     }
                   `}
-              />
-            </span>
-            <span className='text-xl font-semibold'>
-              {item.first_name} {item.last_name}
-            </span>
-            <span className='text-lg text-primary font-medium'>
-              {item.username}
-            </span>
-            <span className='text-lg font-medium'>{item.phone}</span>
-            <span className='text-lg font-medium text-primary'>
-              {item.email}
-            </span>
-            <span className='text-lg font-medium min-w-44 text-center'>
-              {regions.find((region: any) => region.id === item.region_id)
-                ?.name || ''}
-              {item.district_id
-                ? '-' +
-                  (districts.find(
-                    (district: any) => district.id === item.district_id
-                  )?.name || '')
-                : ''}
-            </span>
-            <div className='relative'>
-              <button onClick={() => toggleMenu(ind)} className='w-5'>
-                <img src={Dots} className='h-[21.5px] mx-auto' />
-              </button>
+                />
+              </span>
+              <span className='text-xl font-semibold'>
+                {item.first_name} {item.last_name}
+              </span>
+              <span className='text-lg text-primary font-medium'>
+                {item.username}
+              </span>
+              <span className='text-lg font-medium'>{item.phone}</span>
+              <span className='text-lg font-medium text-primary'>
+                {item.email}
+              </span>
+              <span className='text-lg font-medium min-w-44 text-center'>
+                {regions.find((region: any) => region.id === item.region_id)
+                  ?.name || ''}
+                {item.district_id
+                  ? '-' +
+                    (districts.find(
+                      (district: any) => district.id === item.district_id
+                    )?.name || '')
+                  : ''}
+              </span>
+              <div className='relative'>
+                <button onClick={() => toggleMenu(ind)} className='w-5'>
+                  <img src={Dots} className='h-[21.5px] mx-auto' />
+                </button>
 
-              {openMenuIndex === ind && (
-                <div className='absolute right-0 top-8 bg-white shadow-lg border border-gray-200 rounded-lg z-50 min-w-[150px]'>
-                  <button className='w-full text-left px-4 py-2 hover:bg-gray-100 border-b border-primary text-primary font-medium'>
-                    Редактировать
-                  </button>
-                  <button className='w-full text-left px-4 py-2 hover:bg-gray-100 border-b border-primary text-primary font-medium'>
-                    Деактивировать
-                  </button>
-                  <button
-                    className='w-full text-left px-4 py-2 hover:bg-gray-100 text-red-500 font-medium'
-                    onClick={() => handleDelete(item)}
-                  >
-                    Удалить
-                  </button>
-                </div>
-              )}
+                {openMenuIndex === ind && (
+                  <div className='absolute right-0 top-8 bg-white shadow-lg border border-gray-200 rounded-lg z-50 min-w-[150px]'>
+                    <button className='w-full text-left px-4 py-2 hover:bg-gray-100 border-b border-primary text-primary font-medium'>
+                      Редактировать
+                    </button>
+                    <button className='w-full text-left px-4 py-2 hover:bg-gray-100 border-b border-primary text-primary font-medium'>
+                      Деактивировать
+                    </button>
+                    <button
+                      className='w-full text-left px-4 py-2 hover:bg-gray-100 text-red-500 font-medium'
+                      onClick={() => handleDelete(item)}
+                    >
+                      Удалить
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
+          ))
+        ) : (
+          <div className='text-primary text-center mt-10 text-3xl font-semibold max-w-4xl mx-auto'>
+            Список пользователей пуст. Пожалуйста, добавьте пользователей.
           </div>
-        ))}
+        )}
       </div>
       {regions && districts && (
         <AddUserModal
