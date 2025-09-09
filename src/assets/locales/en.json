@@ -1,0 +1,54 @@
+{
+  "Sidebar": {
+    "statistics": "Statistics",
+    "analysis": "Summary Analysis",
+    "map": "Map",
+    "reports": "Reports",
+    "yield": "Yield",
+    "diseases": "Diseases",
+    "dronetech": "Drone Technology",
+    "soon": "Coming Soon",
+    "panel": "Control Panel"
+  },
+  "Statistics": {
+    "title": "Statistics",
+    "totalSownArea": "Total sown area",
+    "totalSownAreaUnit": "ha",
+    "landownersCount": "Number of landowners",
+    "registeredLandsCount": "Number of registered lands",
+    "contoursCount": "Number of contours",
+    "wellCultivatedFields": "Percentage of well-cultivated fields",
+    "mediumCultivatedFields": "Percentage of medium-cultivated fields",
+    "poorlyCultivatedFields": "Percentage of poorly cultivated fields",
+    "unplantedFields": "Percentage of unplanted fields",
+    "wheat": "Wheat",
+    "cotton": "Cotton"
+  },
+  "Login": {
+    "globalCrop": "GLOBAL CROP",
+    "loginTitle": "Login",
+    "usernamePlaceholder": "Username",
+    "passwordPlaceholder": "Password",
+    "errorMessage": "Invalid password or username!",
+    "continueButton": "Continue",
+    "contactUsButton": "Contact Us"
+  },
+  "Reports": {
+    "title": "Reports",
+    "filterButton": "Filters",
+    "filterWellPlanted": "Well planted",
+    "filterPoorlyPlanted": "Poorly planted",
+    "filterMediumPlanted": "Medium planted",
+    "regionList": "Region list",
+    "districtList": "District list",
+    "farmerInnPlaceholder": "Farmer INN or cadastral number",
+    "searchButton": "Search",
+    "tableId": "ID",
+    "tableName": "Report name",
+    "tableExport": "Export",
+    "downloadFile": "Download file",
+    "tashkent": "Tashkent",
+    "samarkand": "Samarkand",
+    "bukhara": "Bukhara"
+  }
+}

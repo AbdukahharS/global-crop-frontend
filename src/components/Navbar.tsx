@@ -92,9 +92,15 @@ export default function Navbar() {
                 </button>
                 <button
                   className='w-full text-left px-4 py-2 hover:bg-gray-100 rounded'
-                  onClick={() => changeLanguage('uz-cyrillic')}
+                  onClick={() => changeLanguage('uz-Cyrl')}
                 >
                   Ўзбек
+                </button>
+                <button
+                  className='w-full text-left px-4 py-2 hover:bg-gray-100 rounded'
+                  onClick={() => changeLanguage('en')}
+                >
+                  English
                 </button>
               </div>
             )}

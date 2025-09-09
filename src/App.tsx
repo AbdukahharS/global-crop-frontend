@@ -21,6 +21,7 @@ import Panel from './pages/Panel'
 import uz from './assets/locales/uz.json'
 import uz_cyrillic from './assets/locales/uz-cyrillic.json'
 import ru from './assets/locales/ru.json'
+import en from './assets/locales/en.json'
 
 const defLanguage = localStorage.getItem('lang')
 
@@ -32,8 +33,11 @@ i18n.use(initReactI18next).init({
     ru: {
       translation: ru,
     },
-    'uz-cyrillic': {
+    'uz-Cyrl': {
       translation: uz_cyrillic
+    },
+    en: {
+      translation: en,
     }
   },
   lng: defLanguage || 'uz',
