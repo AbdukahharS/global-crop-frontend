@@ -1,16 +1,22 @@
 import axios from 'axios'
+import i18n from 'i18next'
 import { useAuth } from '../store/useAuth'
 
 const api = axios.create({
   baseURL: 'https://global-crop.a-bro.uz/api/v1',
 })
 
-// Attach token to each request
+// Attach token and language header to each request
 api.interceptors.request.use((config) => {
   const token = useAuth.getState().access_token
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
+  
+  // Add Accept-Language header based on current i18n language
+  const currentLanguage = i18n.language || localStorage.getItem('lang') || 'uz'
+  config.headers['Accept-Language'] = currentLanguage
+  
   return config
 })
 
