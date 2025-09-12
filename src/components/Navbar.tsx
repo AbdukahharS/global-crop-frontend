@@ -7,7 +7,7 @@ import Bell from '../assets/icons/bell.svg'
 import DefaultUser from '../assets/default-user.svg'
 
 export default function Navbar() {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [langMenuOpen, setLangMenuOpen] = useState(false)
   const globeRef = useRef<HTMLImageElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -57,10 +57,10 @@ export default function Navbar() {
         />
         <div className='min-w-1/2 flex items-center justify-between gap-4'>
           <div>
-            <span className='hidden xl:inline'>Период активности</span>{' '}
-            <span className='bg-accent/50 p-2.5 rounded-xl ml-3'>94 дня</span>
+            <span className='hidden xl:inline'>{t('Navbar.activityPeriod')}</span>{' '}
+            <span className='bg-accent/50 p-2.5 rounded-xl ml-3'>94 {t('Navbar.days')}</span>
           </div>
-          <p>Balans ID 1009784</p>
+          <p>{t('Navbar.balanceId')} 1009784</p>
           <div className='flex items-center gap-6 xl:gap-10 relative'>
             <img
               ref={globeRef}
@@ -82,25 +82,25 @@ export default function Navbar() {
                   className='w-full text-left px-4 py-2 hover:bg-gray-100 rounded'
                   onClick={() => changeLanguage('uz')}
                 >
-                  O'zbek
+                  {t('Navbar.uzbek')}
                 </button>
                 <button
                   className='w-full text-left px-4 py-2 hover:bg-gray-100 rounded'
                   onClick={() => changeLanguage('ru')}
                 >
-                  Русский
+                  {t('Navbar.russian')}
                 </button>
                 <button
                   className='w-full text-left px-4 py-2 hover:bg-gray-100 rounded'
                   onClick={() => changeLanguage('uz-Cyrl')}
                 >
-                  Ўзбек
+                  {t('Navbar.uzbekCyrillic')}
                 </button>
                 <button
                   className='w-full text-left px-4 py-2 hover:bg-gray-100 rounded'
                   onClick={() => changeLanguage('en')}
                 >
-                  English
+                  {t('Navbar.english')}
                 </button>
               </div>
             )}

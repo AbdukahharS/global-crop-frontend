@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   PieChart,
   Pie,
@@ -25,41 +26,7 @@ import type { Region, District } from '../../types'
 import api from '../../api/axios'
 import { toast } from 'sonner'
 
-const data = [
-  { name: 'Кукуруза', value: 33 },
-  { name: 'Пшеница', value: 38 },
-  { name: 'Хлопок', value: 28 },
-]
-
-const dataArea = [
-  { name: 'Январь', value: 532000 },
-  { name: 'Февраль', value: 2874000 },
-  { name: 'Март', value: 948300 },
-  { name: 'Апрель', value: 7312000 },
-  { name: 'Май', value: 1245000 },
-  { name: 'Июнь', value: 8640000 },
-  { name: 'Июль', value: 675000 },
-  { name: 'Август', value: 4592000 },
-  { name: 'Сентябрь', value: 1098000 },
-  { name: 'Октябрь', value: 3850000 },
-  { name: 'Ноябрь', value: 276300 },
-  { name: 'Декабрь', value: 9172000 },
-]
-
-const months = [
-  { month: 'Январь' },
-  { month: 'Февраль' },
-  { month: 'Март' },
-  { month: 'Апрель' },
-  { month: 'Май' },
-  { month: 'Июнь' },
-  { month: 'Июль' },
-  { month: 'Август' },
-  { month: 'Сентябрь' },
-  { month: 'Октябрь' },
-  { month: 'Ноябрь' },
-  { month: 'Декабрь' },
-]
+// Data will be moved inside component to use translations
 
 const COLORS = ['#62D3FE', '#E4FF19', '#529DFF']
 
@@ -78,6 +45,7 @@ function formatNumberShort(value: number): string {
 }
 
 const Farmer = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [openDropdown, setOpenDropdown] = useState(false)
   const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
@@ -85,6 +53,42 @@ const Farmer = () => {
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null)
   const [regions, setRegions] = useState<Region[]>([])
   const [districts, setDistricts] = useState<District[]>([])
+
+  const data = [
+    { name: t('Yield.corn'), value: 33 },
+    { name: t('Yield.wheat'), value: 38 },
+    { name: t('Yield.cotton'), value: 28 },
+  ]
+
+  const dataArea = [
+    { name: t('Months.january'), value: 532000 },
+    { name: t('Months.february'), value: 2874000 },
+    { name: t('Months.march'), value: 948300 },
+    { name: t('Months.april'), value: 7312000 },
+    { name: t('Months.may'), value: 1245000 },
+    { name: t('Months.june'), value: 8640000 },
+    { name: t('Months.july'), value: 675000 },
+    { name: t('Months.august'), value: 4592000 },
+    { name: t('Months.september'), value: 1098000 },
+    { name: t('Months.october'), value: 3850000 },
+    { name: t('Months.november'), value: 276300 },
+    { name: t('Months.december'), value: 9172000 },
+  ]
+
+  const months = [
+    { month: t('Months.january') },
+    { month: t('Months.february') },
+    { month: t('Months.march') },
+    { month: t('Months.april') },
+    { month: t('Months.may') },
+    { month: t('Months.june') },
+    { month: t('Months.july') },
+    { month: t('Months.august') },
+    { month: t('Months.september') },
+    { month: t('Months.october') },
+    { month: t('Months.november') },
+    { month: t('Months.december') },
+  ]
 
   const handleClick = () => {
     navigate('/statistics/crops/farmer')
@@ -125,18 +129,18 @@ const Farmer = () => {
     <div className='pb-20'>
       <div className='flex flex-row items-center gap-5 font-montserrat font-bold text-primary text-2xl'>
         <img src={PieChartIcon} alt='Pie Chart' />
-        Статистика
+        {t('Statistics.title')}
       </div>
       <div className='flex flex-row items-center gap-4 text-xl font-semibold text-primary mt-9'>
         <Link className='opacity-50' to='/statistics'>
-          Статистика
+          {t('Breadcrumbs.statistics')}
         </Link>
         <img src={ChevronRight} />
         <Link className='opacity-50' to='/statistics/crops'>
-          Пшеница
+          {t('Breadcrumbs.wheat')}
         </Link>
         <img src={ChevronRight} />
-        <span>Фермер</span>
+        <span>{t('Breadcrumbs.farmer')}</span>
       </div>
       <div className='flex flex-row gap-7 mt-11 items-start'>
         <div className='flex flex-col gap-3'>
@@ -144,7 +148,7 @@ const Farmer = () => {
             className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
             onClick={() => setOpenDropdown((prev) => !prev)}
           >
-            Список регионов
+            {t('Statistics.regionListTitle')}
             <img
               src={ChevronDown}
               className={`transition-transform duration-300 ${
@@ -174,7 +178,7 @@ const Farmer = () => {
             }}
             disabled={!selectedRegion}
           >
-            Список районов
+            {t('Statistics.districtListTitle')}
             <img
               src={ChevronDown}
               className={`transition-transform duration-300 ${
@@ -194,13 +198,13 @@ const Farmer = () => {
         <input
           type='text'
           className='py-[9px] border bg-white rounded-4xl px-7 font-medium border-primary text-primary min-w-sm'
-          placeholder='ИНН  Фермера или кадастровый номер'
+          placeholder={t('Statistics.farmerInnPlaceholder')}
         />
         <button
           className='bg-accent py-2.5 text-white rounded-full px-10 font-semibold'
           onClick={handleClick}
         >
-          Поиск
+          {t('Statistics.searchButton')}
         </button>
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-11 flex flex-row gap-8 items-start justify-between'>
@@ -215,7 +219,7 @@ const Farmer = () => {
             <img src={ShieldStar} alt='Shield Star Icon' />
           </div>
           <div className='flex flex-row text-lg font-medium gap-11'>
-            <span>1 100 гектар</span>
+            <span>1 100 {t('Statistics.landArea')}</span>
             <span>
               5 000 000 х 6 000 000 м<sup>2</sup>
             </span>
@@ -227,7 +231,7 @@ const Farmer = () => {
             inceptos himenaeos.
           </p>
           <button className='bg-accent font-semibold py-2 px-10 text-white rounded-full mt-7'>
-            Узнать больше
+            {t('Statistics.learnMore')}
           </button>
         </div>
         <div className='border border-primary rounded-xl w-[462px] h-[300px] p-2.5'>
@@ -288,7 +292,7 @@ const Farmer = () => {
             className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
             onClick={() => setOpenDropdown((prev) => !prev)}
           >
-            Март
+            {t('Months.march')}
             <img
               src={ChevronDown}
               className={`transition-transform duration-300 ${
@@ -308,7 +312,7 @@ const Farmer = () => {
       </div>
       <div className='mt-10 flex flex-row items-center gap-2.5 text-primary text-xl font-semibold'>
         <img src={Scanner} alt='Scanner icon' />
-        Пшеница
+        {t('Yield.wheat')}
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-5 h-[374px]'>
         <ResponsiveContainer width='100%' height='100%'>
@@ -338,7 +342,7 @@ const Farmer = () => {
       </div>
       <div className='mt-10 flex flex-row items-center gap-2.5 text-primary text-xl font-semibold'>
         <img src={Scanner} alt='Scanner icon' />
-        Кукуруза
+        {t('Yield.corn')}
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-5 h-[374px]'>
         <ResponsiveContainer width='100%' height='100%'>
@@ -368,7 +372,7 @@ const Farmer = () => {
       </div>
       <div className='mt-10 flex flex-row items-center gap-2.5 text-primary text-xl font-semibold'>
         <img src={Scanner} alt='Scanner icon' />
-        Хлопок
+        {t('Yield.cotton')}
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-5 h-[374px]'>
         <ResponsiveContainer width='100%' height='100%'>

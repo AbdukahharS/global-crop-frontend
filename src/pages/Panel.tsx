@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
 import Widget from '../assets/icons/widget-color.svg'
 import Trash from '../assets/icons/trash.svg'
 import Dots from '../assets/icons/three-dot.svg'
@@ -21,6 +22,7 @@ interface User {
 }
 
 const Panel = () => {
+  const { t } = useTranslation()
   const [selected, setSelected] = useState<string[]>([])
   const [openMenuIndex, setOpenMenuIndex] = useState<number | null>(null)
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false)
@@ -44,7 +46,7 @@ const Panel = () => {
       setUsers(res.data.data)
     } catch (error) {
       console.error('Error fetching users:', error)
-      toast.error('Failed to fetch users.')
+      toast.error(t('Panel.fetchUsersError'))
     } finally {
       setLoading(false)
     }
@@ -85,10 +87,10 @@ const Panel = () => {
     setOpenMenuIndex(null)
 
     const confirmed = await confirm({
-      title: 'Это действие необратимо.',
-      description: `Вы уверены, что хотите удалить пользователя ${user.username}?`,
-      confirmText: 'Удалить',
-      cancelText: 'Отмена',
+      title: t('Panel.deleteConfirmTitle'),
+      description: t('Panel.deleteConfirmDescription', { username: user.username }),
+      confirmText: t('Panel.delete'),
+      cancelText: t('Panel.cancel'),
     })
 
     if (!confirmed) return
@@ -110,21 +112,21 @@ const Panel = () => {
       })
 
       if (res.status === 204) {
-        toast.success(`Пользователь ${user.username} успешно удален`)
+        toast.success(t('Panel.deleteSuccess', { username: user.username }))
         setUsers(users.filter((item) => item.username !== user.username))
         // Remove from selected if it was selected
         setSelected(selected.filter((name) => name !== user.username))
       } else {
         toast.warning(
-          `Неожиданный ответ при удалении ${user.username}: ${res.status}`
+          t('Panel.deleteUnexpectedResponse', { username: user.username, status: res.status })
         )
       }
     } catch (error: any) {
       if (error.response?.status === 404) {
-        toast.error(`Пользователь ${user.username} не найден или уже удален`)
+        toast.error(t('Panel.deleteNotFound', { username: user.username }))
       } else {
         toast.error(
-          `Произошла ошибка при удалении пользователя ${user.username}`
+          t('Panel.deleteError', { username: user.username })
         )
       }
     }
@@ -133,15 +135,15 @@ const Panel = () => {
   // New function for deleting multiple selected users
   const handleDeleteSelected = async () => {
     if (selected.length === 0) {
-      toast.info('Пожалуйста, выберите пользователей для удаления.')
+      toast.info(t('Panel.selectUsersToDelete'))
       return
     }
 
     const confirmed = await confirm({
-      title: 'Это действие необратимо.',
-      description: `Вы уверены, что хотите удалить ${selected.length} выбранных пользователей?`,
-      confirmText: 'Удалить',
-      cancelText: 'Отмена',
+      title: t('Panel.deleteConfirmTitle'),
+      description: t('Panel.deleteMultipleConfirm', { count: selected.length }),
+      confirmText: t('Panel.delete'),
+      cancelText: t('Panel.cancel'),
     })
 
     if (!confirmed) return
@@ -175,30 +177,30 @@ const Panel = () => {
           } else {
             failedDeletions++
             toast.warning(
-              `Неожиданный ответ при удалении ${username}: ${res.status}`
+              t('Panel.deleteUnexpectedResponse', { username, status: res.status })
             )
           }
         } catch (error: any) {
           failedDeletions++
           if (error.response?.status === 404) {
-            toast.error(`Пользователь ${username} не найден или уже удален`)
+            toast.error(t('Panel.deleteNotFound', { username }))
           } else {
             toast.error(
-              `Произошла ошибка при удалении пользователя ${username}`
+              t('Panel.deleteError', { username })
             )
           }
         }
       } else {
         failedDeletions++
-        toast.error(`Пользователь ${username} не найден в списке.`)
+        toast.error(t('Panel.userNotFoundInList', { username }))
       }
     }
 
     if (successfulDeletions > 0) {
-      toast.success(`${successfulDeletions} пользователей успешно удалено.`)
+      toast.success(t('Panel.deleteMultipleSuccess', { count: successfulDeletions }))
     }
     if (failedDeletions > 0) {
-      toast.error(`${failedDeletions} пользователей не удалось удалить.`)
+      toast.error(t('Panel.deleteMultipleFailed', { count: failedDeletions }))
     }
     setSelected([]) // Clear selected after deletion attempt
   }
@@ -207,7 +209,7 @@ const Panel = () => {
     <div className='pb-20 z-10'>
       <div className='flex flex-row items-center gap-5 font-montserrat font-bold text-primary text-2xl'>
         <img src={Widget} alt='Pie Chart' />
-        Панель управления
+        {t('Panel.title')}
       </div>
       <div className='flex flex-row justify-between items-center mt-11'>
         <div
@@ -216,7 +218,7 @@ const Panel = () => {
           }`}
         >
           <button className='bg-white border border-primary py-3 px-14 rounded-full text-primary font-semibold'>
-            Деактивировать
+            {t('Panel.deactivate')}
           </button>
           {/* Connect to handleDeleteSelected */}
           <button
@@ -224,14 +226,14 @@ const Panel = () => {
             onClick={handleDeleteSelected}
           >
             <img src={Trash} />
-            Удалить
+            {t('Panel.delete')}
           </button>
         </div>
         <button
           className='bg-primary py-3 px-14 rounded-full text-white font-semibold'
           onClick={() => setIsAddModalOpen(true)}
         >
-          + Добавить пользователя
+          + {t('Panel.addUser')}
         </button>
       </div>
       <div className='flex flex-col gap-7 mt-10'>
@@ -292,16 +294,16 @@ const Panel = () => {
                 {openMenuIndex === ind && (
                   <div className='absolute right-0 top-8 bg-white shadow-lg border border-gray-200 rounded-lg z-50 min-w-[150px]'>
                     <button className='w-full text-left px-4 py-2 hover:bg-gray-100 border-b border-primary text-primary font-medium'>
-                      Редактировать
+                      {t('Panel.edit')}
                     </button>
                     <button className='w-full text-left px-4 py-2 hover:bg-gray-100 border-b border-primary text-primary font-medium'>
-                      Деактивировать
+                      {t('Panel.deactivate')}
                     </button>
                     <button
                       className='w-full text-left px-4 py-2 hover:bg-gray-100 text-red-500 font-medium'
                       onClick={() => handleDelete(item)}
                     >
-                      Удалить
+                      {t('Panel.delete')}
                     </button>
                   </div>
                 )}
@@ -310,7 +312,7 @@ const Panel = () => {
           ))
         ) : (
           <div className='text-primary text-center mt-10 text-3xl font-semibold max-w-4xl mx-auto'>
-            Список пользователей пуст. Пожалуйста, добавьте пользователей.
+            {t('Panel.emptyUserList')}
           </div>
         )}
       </div>

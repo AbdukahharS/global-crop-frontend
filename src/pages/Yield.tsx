@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
 import {
   ResponsiveContainer,
   AreaChart,
@@ -16,35 +17,7 @@ import Scanner from '../assets/icons/scanner-color.svg'
 import api from '../api/axios'
 import type { Region, District } from '../types'
 
-const dataArea = [
-  { name: 'Январь', value: 532000 },
-  { name: 'Февраль', value: 2874000 },
-  { name: 'Март', value: 948300 },
-  { name: 'Апрель', value: 7312000 },
-  { name: 'Май', value: 1245000 },
-  { name: 'Июнь', value: 8640000 },
-  { name: 'Июль', value: 675000 },
-  { name: 'Август', value: 4592000 },
-  { name: 'Сентябрь', value: 1098000 },
-  { name: 'Октябрь', value: 3850000 }, 
-  { name: 'Ноябрь', value: 276300 },
-  { name: 'Декабрь', value: 9172000 },
-]
-
-const months = [
-  { month: 'Январь' },
-  { month: 'Февраль' },
-  { month: 'Март' },
-  { month: 'Апрель' },
-  { month: 'Май' },
-  { month: 'Июнь' },
-  { month: 'Июль' },
-  { month: 'Август' },
-  { month: 'Сентябрь' },
-  { month: 'Октябрь' },
-  { month: 'Ноябрь' },
-  { month: 'Декабрь' },
-]
+// Data arrays moved inside component to use translations
 
 function formatNumberShort(value: number): string {
   const absValue = Math.abs(value)
@@ -61,12 +34,43 @@ function formatNumberShort(value: number): string {
 }
 
 const Yield = () => {
+  const { t } = useTranslation()
   const [openDropdown, setOpenDropdown] = useState(false)
   const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null)
   const [regions, setRegions] = useState<Region[]>([])
   const [districts, setDistricts] = useState<District[]>([])
+
+  const dataArea = [
+    { name: t('Months.january'), value: 532000 },
+    { name: t('Months.february'), value: 2874000 },
+    { name: t('Months.march'), value: 948300 },
+    { name: t('Months.april'), value: 7312000 },
+    { name: t('Months.may'), value: 1245000 },
+    { name: t('Months.june'), value: 8640000 },
+    { name: t('Months.july'), value: 675000 },
+    { name: t('Months.august'), value: 4592000 },
+    { name: t('Months.september'), value: 1098000 },
+    { name: t('Months.october'), value: 3850000 }, 
+    { name: t('Months.november'), value: 276300 },
+    { name: t('Months.december'), value: 9172000 },
+  ]
+
+  const months = [
+    { month: t('Months.january') },
+    { month: t('Months.february') },
+    { month: t('Months.march') },
+    { month: t('Months.april') },
+    { month: t('Months.may') },
+    { month: t('Months.june') },
+    { month: t('Months.july') },
+    { month: t('Months.august') },
+    { month: t('Months.september') },
+    { month: t('Months.october') },
+    { month: t('Months.november') },
+    { month: t('Months.december') },
+  ]
 
   useEffect(() => {
     const fetchData = async () => {
@@ -103,10 +107,10 @@ const Yield = () => {
     <div className='pb-20'>
       <div className='flex flex-row items-center gap-5 font-montserrat font-bold text-primary text-2xl'>
         <img src={YieldIcon} alt='Cart Icon' />
-        Урожайность
+        {t('Yield.title')}
       </div>
       <h2 className='text-primary font-montserrat text-2xl font-semibold mt-11'>
-        Самый лучший урожай на площадь земли
+        {t('Yield.subtitle')}
       </h2>
       <div className='flex flex-row gap-7 mt-11 items-start'>
         <div className='flex flex-col gap-3'>
@@ -114,7 +118,7 @@ const Yield = () => {
             className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
             onClick={() => setOpenDropdown((prev) => !prev)}
           >
-            Список регионов
+            {t('Yield.regionListTitle')}
             <img
               src={ChevronDown}
               className={`transition-transform duration-300 ${
@@ -144,7 +148,7 @@ const Yield = () => {
             }}
             disabled={!selectedRegion}
           >
-            Список районов
+            {t('Yield.districtListTitle')}
             <img
               src={ChevronDown}
               className={`transition-transform duration-300 ${
@@ -164,7 +168,7 @@ const Yield = () => {
       </div>
       <div className='flex flex-row items-center gap-3 font-montserrat font-bold text-primary text-xl mt-10'>
         <img src={Scanner} alt='Cart Icon' />
-        Урожайность
+        {t('Yield.yieldTitle')}
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-5 h-[374px]'>
         <ResponsiveContainer width='100%' height='100%'>
@@ -220,7 +224,7 @@ const Yield = () => {
             className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
             onClick={() => setOpenDropdown((prev) => !prev)}
           >
-            Март
+            {t('Months.march')}
             <img
               src={ChevronDown}
               className={`transition-transform duration-300 ${
@@ -240,7 +244,7 @@ const Yield = () => {
       </div>
       <div className='mt-10 flex flex-row items-center gap-2.5 text-primary text-xl font-semibold'>
         <img src={Scanner} alt='Scanner icon' />
-        Пшеница
+        {t('Yield.wheat')}
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-5 h-[374px]'>
         <ResponsiveContainer width='100%' height='100%'>
@@ -270,7 +274,7 @@ const Yield = () => {
       </div>
       <div className='mt-10 flex flex-row items-center gap-2.5 text-primary text-xl font-semibold'>
         <img src={Scanner} alt='Scanner icon' />
-        Кукуруза
+        {t('Yield.corn')}
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-5 h-[374px]'>
         <ResponsiveContainer width='100%' height='100%'>
@@ -300,7 +304,7 @@ const Yield = () => {
       </div>
       <div className='mt-10 flex flex-row items-center gap-2.5 text-primary text-xl font-semibold'>
         <img src={Scanner} alt='Scanner icon' />
-        Хлопок
+        {t('Yield.cotton')}
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-5 h-[374px]'>
         <ResponsiveContainer width='100%' height='100%'>
