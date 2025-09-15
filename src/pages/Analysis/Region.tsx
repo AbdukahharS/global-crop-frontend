@@ -1,4 +1,5 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import Barchart from '../../assets/icons/bar-chart-color.svg'
 import { Link } from 'react-router-dom'
 
@@ -12,6 +13,7 @@ const getTodayDate = (): string => {
 }
 
 const RegionAnalysis = () => {
+  const { t } = useTranslation()
   const tableData = [
     { id: 1, region: 'Андижон шаҳар', values: Array(14).fill('') },
     { id: 2, region: 'Асака тумани', values: Array(14).fill('') },
@@ -33,7 +35,7 @@ const RegionAnalysis = () => {
     <div className='pb-20 font-montserrat min-w-7xl'>
       <div className='flex flex-row items-center gap-5 font-montserrat font-bold text-primary text-2xl'>
         <img src={Barchart} alt='Pie Chart' />
-        Свод-анализ
+        {t('Analysis.title')}
       </div>
       <div className='bg-white rounded-[40px] p-6 mt-11'>
         <div className='border border-primary rounded-[30px] py-9 px-8'>
@@ -44,11 +46,11 @@ const RegionAnalysis = () => {
             тўғрисида
           </p>
           <h3 className='text-center mt-7 font-montserrat font-semibold text-2xl'>
-            Информация
+            {t('Analysis.information')}
           </h3>
           <div className='flex flex-row items-center justify-between px-14 font-semibold mt-2.5'>
             <span>{getTodayDate()}</span>
-            <span>млн.сум </span>
+            <span>{t('Analysis.millionSum')} </span>
           </div>
           <div className='grid-container overflow-hidden'>
             {/* Header Row 1 */}
@@ -56,26 +58,25 @@ const RegionAnalysis = () => {
               className='grid-cell border border-primary rounded-tl-[12px] rounded-bl-[12px] m-1 mr-0'
               style={{ gridRow: '1 / 6', gridColumn: '1 / 2' }}
             >
-              №
+              {t('Analysis.number')}
             </div>
             <div
               className='grid-cell border border-primary rounded-tr-[12px] rounded-br-[12px] border-l-0 m-1 ml-0'
               style={{ gridRow: '1 / 6', gridColumn: '2 / 3' }}
             >
-              Вилоят номи
+              {t('Analysis.regionName')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '1 / 5', gridColumn: '3 / 6' }}
             >
-              2025 йил галла хосилини етиштириш учун имзоланган кредит
-              шартномалар
+              {t('Analysis.creditContracts2025')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '1 / 2', gridColumn: '6 / 17' }}
             >
-              Шундан
+              {t('Analysis.ofWhich')}
             </div>
 
             {/* Header Row 2 */}
@@ -83,19 +84,19 @@ const RegionAnalysis = () => {
               className='grid-cell seperate-cell'
               style={{ gridRow: '2 / 5', gridColumn: '6 / 8' }}
             >
-              Хакикатда экилган майдон
+              {t('Analysis.actuallyPlantedArea')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '2 / 3', gridColumn: '8 / 15' }}
             >
-              Шундан
+              {t('Analysis.ofWhich')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '2 / 5', gridColumn: '15 / 17' }}
             >
-              Экилмаган майдон
+              {t('Analysis.unplantedArea')}
             </div>
 
             {/* Header Row 3 */}
@@ -103,19 +104,19 @@ const RegionAnalysis = () => {
               className='grid-cell seperate-cell'
               style={{ gridRow: '3 / 5', gridColumn: '8 / 10' }}
             >
-              Униб чикган майдон
+              {t('Analysis.sproutedArea')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '3 / 4', gridColumn: '10 / 13' }}
             >
-              Шундан
+              {t('Analysis.ofWhich')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '3 / 5', gridColumn: '13 / 15' }}
             >
-              Униб чикмаган майдон
+              {t('Analysis.nonSproutedArea')}
             </div>
 
             {/* Header Row 4 */}
@@ -123,7 +124,7 @@ const RegionAnalysis = () => {
               className='grid-cell seperate-cell'
               style={{ gridRow: '4 / 5', gridColumn: '10 / 13' }}
             >
-              Ривожланиш фазаси
+              {t('Analysis.developmentPhase')}
             </div>
 
             {/* Header Row 5 (Most Granular Columns) */}
@@ -131,85 +132,85 @@ const RegionAnalysis = () => {
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '3 / 4' }}
             >
-              ф/х сони
+              {t('Analysis.farmCount')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '4 / 5' }}
             >
-              экин майдон (га)
+              {t('Analysis.cropArea')} (га)
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '5 / 6' }}
             >
-              ялпи хосил микдори (тонна)
+              {t('Analysis.totalHarvest')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '6 / 7' }}
             >
-              ф/х сони
+              {t('Analysis.farmCount')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '7 / 8' }}
             >
-              экин майдон
+              {t('Analysis.cropArea')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '8 / 9' }}
             >
-              ф/х сони
+              {t('Analysis.farmCount')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '9 / 10' }}
             >
-              экин майдон
+              {t('Analysis.cropArea')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '10 / 11' }}
             >
-              Яхши галла майдони
+              {t('Analysis.goodGrainArea')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '11 / 12' }}
             >
-              Уртача галла майдони
+              {t('Analysis.averageGrainArea')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '12 / 13' }}
             >
-              Коникарсиз галла майдони
+              {t('Analysis.unsatisfactoryGrainArea')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '13 / 14' }}
             >
-              ф/х сони
+              {t('Analysis.farmCount')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '14 / 15' }}
             >
-              экин майдон
+              {t('Analysis.cropArea')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '15 / 16' }}
             >
-              ф/х сони
+              {t('Analysis.farmCount')}
             </div>
             <div
               className='grid-cell seperate-cell'
               style={{ gridRow: '5 / 6', gridColumn: '16 / 17' }}
             >
-              экин майдон
+              {t('Analysis.cropArea')}
             </div>
 
             {/* Table Body - Total Row */}
@@ -217,7 +218,7 @@ const RegionAnalysis = () => {
               className='grid-cell font-bold seperate-cell'
               style={{ gridColumn: '1 / 3' }}
             >
-              Всего
+              {t('Analysis.total')}
             </div>
             {Array.from({ length: 14 }).map((_, i) => (
               <div

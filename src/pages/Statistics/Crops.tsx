@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
 import PieChart from '../../assets/icons/pie-chart-color.svg'
 import ChevronRight from '../../assets/icons/chevron-right.svg'
 import ChevronDown from '../../assets/icons/chevron-down.svg'
@@ -9,6 +10,7 @@ import type { Region, District } from '../../types'
 import api from '../../api/axios'
 
 const Crops = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [openDropdown, setOpenDropdown] = useState(false)
   const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
@@ -56,15 +58,15 @@ const Crops = () => {
     <div className='pb-20'>
       <div className='flex flex-row items-center gap-5 font-montserrat font-bold text-primary text-2xl'>
         <img src={PieChart} alt='Pie Chart' />
-        Статистика
+        {t('Statistics.title')}
       </div>
 
       <div className='flex flex-row items-center gap-4 text-xl font-semibold text-primary mt-9'>
         <Link className='opacity-50' to='/statistics'>
-          Статистика
+          {t('Breadcrumbs.statistics')}
         </Link>
         <img src={ChevronRight} />
-        <span>Пшеница</span>
+        <span>{t('Breadcrumbs.wheat')}</span>
       </div>
 
       <div className='flex flex-row gap-7 mt-11 items-start'>
@@ -73,7 +75,7 @@ const Crops = () => {
             className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
             onClick={() => setOpenDropdown((prev) => !prev)}
           >
-            Список регионов
+            {t('Statistics.regionListTitle')}
             <img
               src={ChevronDown}
               className={`transition-transform duration-300 ${
@@ -103,7 +105,7 @@ const Crops = () => {
             }}
             disabled={!selectedRegion}
           >
-            Список районов
+            {t('Statistics.districtListTitle')}
             <img
               src={ChevronDown}
               className={`transition-transform duration-300 ${
@@ -123,13 +125,13 @@ const Crops = () => {
         <input
           type='text'
           className='py-[9px] border bg-white rounded-4xl px-7 font-medium border-primary text-primary min-w-sm'
-          placeholder='ИНН  Фермера или кадастровый номер'
+          placeholder={t('Statistics.farmerInnPlaceholder')}
         />
         <button
           className='bg-accent py-2.5 text-white rounded-full px-10 font-semibold'
           onClick={handleClick}
         >
-          Поиск
+          {t('Statistics.searchButton')}
         </button>
       </div>
       <div className='bg-white rounded-[20px] p-8 mt-11'></div>

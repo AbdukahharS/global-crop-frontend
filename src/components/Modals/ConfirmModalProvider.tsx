@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Modal } from './Modal'
 
 type ConfirmOptions = {
@@ -21,6 +22,7 @@ export const ConfirmModalProvider = ({
 }: {
   children: React.ReactNode
 }) => {
+  const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
   const [options, setOptions] = useState<ConfirmOptions>({})
   const [resolver, setResolver] = useState<(result: boolean) => void>(
@@ -51,7 +53,7 @@ export const ConfirmModalProvider = ({
       <Modal isOpen={isOpen} onClose={handleClose} sm>
         <div className='flex flex-col gap-6 text-center'>
           <h2 className='text-2xl font-semibold text-gray-900'>
-            {options.title || 'Are you sure?'}
+            {options.title || t('Modal.confirmTitle')}
           </h2>
           {options.description && (
             <p className='text-gray-600'>{options.description}</p>
@@ -61,13 +63,13 @@ export const ConfirmModalProvider = ({
               className='px-6 py-2 text-sm rounded-full bg-gray-200 hover:bg-gray-300'
               onClick={handleClose}
             >
-              {options.cancelText || 'Cancel'}
+              {options.cancelText || t('Modal.cancel')}
             </button>
             <button
               className='px-6 py-2 text-sm rounded-full bg-red-600 text-white hover:bg-red-700'
               onClick={handleConfirm}
             >
-              {options.confirmText || 'Confirm'}
+              {options.confirmText || t('Modal.confirm')}
             </button>
           </div>
         </div>

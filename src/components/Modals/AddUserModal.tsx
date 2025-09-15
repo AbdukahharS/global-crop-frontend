@@ -1,5 +1,6 @@
 // components/AddUserModal.tsx
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Modal } from './Modal'
 import api from '../../api/axios'
 import User from '../../assets/icons/user.svg'
@@ -42,6 +43,7 @@ export const AddUserModal = ({
   districts,
   fetchUsers,
 }: AddUserModalProps) => {
+  const { t } = useTranslation()
   const access_token = useAuth((state) => state.access_token)
   const [isStep2, setIsStep2] = useState(false)
   // Form states
@@ -71,12 +73,12 @@ export const AddUserModal = ({
   const handleSubmit = async () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(email)) {
-      toast.warning('Введите корректный email')
+      toast.warning(t('AddUserModal.enterValidEmail'))
       return
     }
 
     if (password !== confirmPassword) {
-      toast.warning('Пароли не совпадают')
+      toast.warning(t('AddUserModal.passwordsDoNotMatch'))
       return
     }
 
@@ -100,19 +102,19 @@ export const AddUserModal = ({
         },
       })
       fetchUsers()
-      toast.success('Пользователь успешно добавлен')
+      toast.success(t('AddUserModal.userAddedSuccess'))
       setIsStep2(false)
       onClose()
     } catch (err) {
-      console.error('Ошибка при добавлении пользователя:', err)
-      toast.error('Ошибка при добавлении пользователя')
+      console.error(t('AddUserModal.userAddError') + ':', err)
+      toast.error(t('AddUserModal.userAddError'))
     }
   }
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <h2 className='text-primary text-center font-semibold text-2xl'>
-        Добавить пользователя
+        {t('AddUserModal.title')}
       </h2>
 
       {!isStep2 ? (
@@ -122,7 +124,7 @@ export const AddUserModal = ({
             <input
               type='text'
               className='bg-white p-2 pl-12 rounded-full w-full'
-              placeholder='Имя'
+              placeholder={t('AddUserModal.namePlaceholder')}
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
             />
@@ -135,7 +137,7 @@ export const AddUserModal = ({
               onChange={(e) => setSelectedRegionSoato(e.target.value)}
             >
               <option value='' disabled>
-                Выберите регион
+                {t('AddUserModal.selectRegion')}
               </option>
               {regions.map((region) => (
                 <option key={region.id} value={region.soato}>
@@ -149,7 +151,7 @@ export const AddUserModal = ({
             <input
               type='text'
               className='bg-white p-2 pl-12 rounded-full w-full'
-              placeholder='Фамилия'
+              placeholder={t('AddUserModal.lastNamePlaceholder')}
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
             />
@@ -164,8 +166,8 @@ export const AddUserModal = ({
             >
               <option value='' disabled>
                 {filteredDistricts.length
-                  ? 'Выберите район'
-                  : 'Сначала выберите регион'}
+                  ? t('AddUserModal.selectDistrict')
+                  : t('AddUserModal.selectRegionFirst')}
               </option>
               {filteredDistricts.map((district) => (
                 <option key={district.id} value={district.soato}>
@@ -179,7 +181,7 @@ export const AddUserModal = ({
             <input
               type='text'
               className='bg-white p-2 pl-12 rounded-full w-full'
-              placeholder='Номер телефона'
+              placeholder={t('AddUserModal.phonePlaceholder')}
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
             />
@@ -189,7 +191,7 @@ export const AddUserModal = ({
             <input
               type='text'
               className='bg-white p-2 pl-12 rounded-full w-full'
-              placeholder='Email'
+              placeholder={t('AddUserModal.emailPlaceholder')}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -199,7 +201,7 @@ export const AddUserModal = ({
             className='mt-11 bg-primary text-white font-medium py-1.5 px-16 rounded-full mx-auto block'
             onClick={() => setIsStep2(true)}
           >
-            Продолжить
+            {t('AddUserModal.continue')}
           </button>
         </div>
       ) : (
@@ -209,7 +211,7 @@ export const AddUserModal = ({
             <input
               type='text'
               className='bg-white p-2 pl-12 rounded-full w-full'
-              placeholder='Никнейм'
+              placeholder={t('AddUserModal.nicknamePlaceholder')}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
@@ -217,14 +219,14 @@ export const AddUserModal = ({
           <input
             type='password'
             className='bg-white p-2 px-5 rounded-full w-[calc(50%-20px)] min-w-60'
-            placeholder='Пароль'
+            placeholder={t('AddUserModal.passwordPlaceholder')}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
           <input
             type='password'
             className='bg-white p-2 px-5 rounded-full w-[calc(50%-20px)] min-w-60'
-            placeholder='Подтвердите пароль'
+            placeholder={t('AddUserModal.confirmPasswordPlaceholder')}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
           />
@@ -233,13 +235,13 @@ export const AddUserModal = ({
               className='bg-white text-primary border border-primary font-medium py-1.5 rounded-full flex-1'
               onClick={() => setIsStep2(false)}
             >
-              Назад
+              {t('AddUserModal.back')}
             </button>
             <button
               className='bg-primary text-white font-medium py-1.5 rounded-full flex-1'
               onClick={handleSubmit}
             >
-              Добавить
+              {t('AddUserModal.add')}
             </button>
           </div>
         </div>

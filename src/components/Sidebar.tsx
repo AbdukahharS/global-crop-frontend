@@ -34,7 +34,7 @@ export const Sidebar = () => {
           <Link
             key={index}
             to={link.href}
-            className={`flex items-center gap-4  w-fit mb-6 text-lg font-medium hover:text-secondary transition-colors relative ${
+            className={`flex items-center gap-4  w-fit mb-6 text-lg font-medium hover:text-secondary transition-all duration-200 relative hover:scale-110 origin-left ${
               link.soon ? 'text-gray-400 cursor-not-allowed' : 'text-white'
             }`}
             onClick={(e) => {
