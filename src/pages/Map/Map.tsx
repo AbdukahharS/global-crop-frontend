@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useEffect, useRef, useState } from 'react'
-import axios from 'axios'
+import api from '../../api/axios'
 import { Map as OLMap, View } from 'ol'
 import TileLayer from 'ol/layer/Tile'
 import VectorTileLayer from 'ol/layer/VectorTile'
@@ -126,6 +126,14 @@ const Map = () => {
       }
     })
 
+    // Helper function to create point from API centroid coordinates
+    const createCentroidPoint = (centroid: { lon: number; lat: number }): Point => {
+      // Convert from WGS84 (lon, lat) to Web Mercator projection
+      const projectedCoords = fromLonLat([centroid.lon, centroid.lat])
+      console.log('🎯 Using API-provided centroid coordinates:', centroid)
+      return new Point(projectedCoords)
+    }
+
     // Add click handler to fetch land details
     map.current.on('singleclick', async function (evt) {
       const features = map.current!.getFeaturesAtPixel(evt.pixel)
@@ -144,29 +152,13 @@ const Map = () => {
             console.log('🗑️ Removed previous highlight layer')
           }
 
-          // Create highlight layer for both polygon and map pointer
+          // Create highlight layer for polygon (we'll add the point marker after API response)
           const featureClone = feature.clone()
-          const geometry = featureClone.getGeometry()
-          const center = geometry?.getExtent()
-          let centerPoint = null
 
-          if (center) {
-            const centerX = (center[0] + center[2]) / 2
-            const centerY = (center[1] + center[3]) / 2
-            centerPoint = new Point([centerX, centerY])
-          }
-
-          // Create features for highlight layer
-          const features = [featureClone]
-          if (centerPoint) {
-            const pointFeature = new Feature({
-              geometry: centerPoint,
-            })
-            features.push(pointFeature)
-          }
-
+          // Create initial highlight layer with just the polygon
+          // We'll add the point marker after getting the API response
           const highlightSource = new VectorSource({
-            features: features,
+            features: [featureClone],
           })
 
           // Create highlight layer for both polygon selection and map pointer
@@ -210,10 +202,26 @@ const Map = () => {
           setSelectedFeature(feature)
 
           try {
-            const response = await axios.get(`https://global-crop.a-bro.uz/api/v1/land/${landId}/`)
+            const response = await api.get(`https://global-crop.a-bro.uz/api/v1/land/${landId}/`)
             if (response.data.success) {
-              setSelectedLand(response.data.data)
-              console.log('✅ Land data loaded:', response.data.data)
+              const landData = response.data.data
+              setSelectedLand(landData)
+              console.log('✅ Land data loaded:', landData)
+
+              // Now add the centroid point marker using API-provided coordinates
+              if (landData.land.centroid && highlightLayerRef.current) {
+                const centroidPoint = createCentroidPoint(landData.land.centroid)
+                const pointFeature = new Feature({
+                  geometry: centroidPoint,
+                })
+
+                // Add the point feature to the existing highlight layer
+                const source = highlightLayerRef.current.getSource()
+                if (source) {
+                  source.addFeature(pointFeature)
+                  console.log('✅ Added API centroid point to map')
+                }
+              }
             }
           } catch (error) {
             console.error('❌ Failed to fetch land data:', error)

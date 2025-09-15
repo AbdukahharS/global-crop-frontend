@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../store/useAuth'
 import LogoColor from '../assets/global-crop-logo-color.svg'
-import AgrobankLogo from '../assets/agrobank-logo-green.png'
+import AgrobankLogo from '../assets/agrobank-new.svg'
 import ShieldStar from '../assets/icons/shield-star.svg'
 import Danger from '../assets/icons/danger-circle.svg'
 import { useTranslation } from 'react-i18next'
@@ -74,7 +74,14 @@ const Login = () => {
             {t('Login.continueButton')}
           </button>
         </form>
-        <img src={AgrobankLogo} alt='Agrobank Logo' className='mx-auto mt-64' />
+        <div className='mt-64 flex flex-row items-center gap-4 justify-center'>
+          <img
+            src={AgrobankLogo}
+            alt='Agrobank Logo'
+            className='w-16'
+          />
+          <h1 className='text-primary text-4xl font-bold'>Agrobank</h1>
+        </div>
       </div>
       <div className='w-[1px] h-[1px] bg-primary shadow-[0px_-15px_200px_130px_#2E7D32] top-[92px] absolute left-[82vw]'></div>
       <div className='w-[1px] h-[1px] bg-primary shadow-[0px_-15px_200px_130px_#2E7D32] top-[42px] absolute left-[18vw]'></div>
