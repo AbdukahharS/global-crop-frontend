@@ -155,7 +155,10 @@
     "yield": "Урожайность",
     "perMonth": "За месяц:",
     "per3Months": "За 3 месяца:",
-    "perYear": "За год:"
+    "perYear": "За год:",
+    "loading": "Загрузка",
+    "cadastralNumber": "Кадастровый номер",
+    "taxNumber": "Налоговый номер"
   },
   "Months": {
     "january": "Январь",

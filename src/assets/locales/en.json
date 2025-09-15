@@ -155,7 +155,10 @@
     "yield": "Yield",
     "perMonth": "Per month:",
     "per3Months": "Per 3 months:",
-    "perYear": "Per year:"
+    "perYear": "Per year:",
+    "loading": "Loading",
+    "cadastralNumber": "Cadastral number",
+    "taxNumber": "Tax number"
   },
   "Months": {
     "january": "January",

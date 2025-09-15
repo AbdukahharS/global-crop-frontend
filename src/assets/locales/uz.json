@@ -155,7 +155,10 @@
     "yield": "Hosildorlik",
     "perMonth": "Oyiga:",
     "per3Months": "3 oyga:",
-    "perYear": "Yilga:"
+    "perYear": "Yilga:",
+    "loading": "Yuklanmoqda",
+    "cadastralNumber": "Kadastr raqami",
+    "taxNumber": "Soliq raqami"
   },
   "Months": {
     "january": "Yanvar",
