@@ -65,7 +65,8 @@
     "uzbek": "O'zbek",
     "russian": "Русский",
     "uzbekCyrillic": "Ўзбек",
-    "english": "English"
+    "english": "English",
+    "logout": "Chiqish"
   },
   "Modal": {
     "confirmTitle": "Ishonchingiz komilmi?",

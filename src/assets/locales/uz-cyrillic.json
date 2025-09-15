@@ -65,7 +65,8 @@
     "uzbek": "Ўзбек",
     "russian": "Русский",
     "uzbekCyrillic": "Ўзбек",
-    "english": "English"
+    "english": "English",
+    "logout": "Чиқиш"
   },
   "Modal": {
     "confirmTitle": "Ишончингиз комилми?",

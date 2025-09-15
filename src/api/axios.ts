@@ -1,5 +1,5 @@
 import axios from 'axios'
-import i18n from 'i18next'
+// import i18n from 'i18next'
 import { useAuth } from '../store/useAuth'
 
 const api = axios.create({
@@ -14,7 +14,8 @@ api.interceptors.request.use((config) => {
   }
   
   // Add Accept-Language header based on current i18n language
-  const currentLanguage = i18n.language || localStorage.getItem('lang') || 'uz'
+  // const currentLanguage = i18n.language || localStorage.getItem('lang') || 'uz'
+  const currentLanguage = 'uz'
   config.headers['Accept-Language'] = currentLanguage
   
   return config
