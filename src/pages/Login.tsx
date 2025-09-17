@@ -6,6 +6,7 @@ import Agrobank from '../assets/login-agrobank.svg'
 import GlobalCrop from '../assets/login-global-crop.svg'
 import Danger from '../assets/icons/danger-circle.svg'
 import { useTranslation } from 'react-i18next'
+import bgImage from '../assets/login-bg.png'
 
 const Login = () => {
   const { t } = useTranslation()
@@ -33,8 +34,8 @@ const Login = () => {
 
   return (
     <div
-      className='flex flex-col items-center justify-center h-screen bg-[#F8F8F8] bg-[url(./login-bg.png)] bg-no-repeat bg-center relative'
-      style={{ backgroundSize: '100% 100%' }}
+      className='flex flex-col items-center justify-center h-screen bg-[#ffffff] bg-no-repeat bg-center relative'
+      style={{ backgroundImage: `url(${bgImage})`, backgroundSize: '100% 100%' }}
     >
       <div className='absolute bg-white w-[57vw] h-[50vh] top-1/2 left-1/2 -translate-y-[50%] -translate-x-1/2'></div>
       <img
