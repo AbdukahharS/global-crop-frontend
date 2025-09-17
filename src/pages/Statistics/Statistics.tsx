@@ -10,14 +10,14 @@ const Statistics = () => {
   const { t, i18n } = useTranslation()
   const [cropData, setCropData] = useState<CropStatistics[]>([])
   const [loading, setLoading] = useState(true)
-  
+
   useEffect(() => {
     const fetchStatistics = async () => {
       setLoading(true)
       try {
         const response = await api.get<StatisticsResponse>('/statistics/')
         if (response.data.success) {
-          setCropData(response.data.data)
+          setCropData(response.data.data.reverse())
         }
       } catch (error) {
         console.error('Failed to fetch statistics:', error)
@@ -25,11 +25,14 @@ const Statistics = () => {
         setLoading(false)
       }
     }
-    
+
     fetchStatistics()
   }, [i18n.language])
 
-  const getStatisticValue = (crop: CropStatistics, field: keyof CropStatistics): string => {
+  const getStatisticValue = (
+    crop: CropStatistics,
+    field: keyof CropStatistics
+  ): string => {
     const value = crop[field]
     if (typeof value === 'number') {
       return field.includes('percentage') ? `${value}%` : value.toLocaleString()
@@ -78,22 +81,26 @@ const Statistics = () => {
                   to={`/statistics/crops/${crop.crop_id}`}
                   className='py-2.5 mx-auto border-primary border bg-white rounded-4xl px-20 font-semibold text-[26px] text-primary w-fit'
                 >
-                  {crop.crop_name}
+                  {crop.crop_name === "Bu'g'doy"
+                    ? "G'alla hosili"
+                    : 'Paxta hosili'}
                 </Link>
                 <div className='bg-white/40 pt-3 px-12 pb-16 rounded-[40px] mt-7'>
-                  <div className='font-medium text-xl mt-7 pb-7 border-b'>
+                  {/* <div className='font-medium text-xl mt-7 pb-7 border-b'>
                     {t('Statistics.totalSownArea')}: {getStatisticValue(crop, 'total_sown_area')} {t('Statistics.totalSownAreaUnit')}
-                  </div>
+                  </div> */}
                   <div className='font-medium text-xl mt-7 pb-7 border-b'>
-                    {t('Statistics.landownersCount')}: {getStatisticValue(crop, 'total_land_owners')}
+                    {t('Statistics.landownersCount')}:{' '}
+                    {getStatisticValue(crop, 'total_land_owners')}
                   </div>
-                  <div className='font-medium text-xl mt-7 pb-7 border-b'>
+                  {/* <div className='font-medium text-xl mt-7 pb-7 border-b'>
                     {t('Statistics.registeredLandsCount')}: {getStatisticValue(crop, 'total_registered_lands')}
-                  </div>
+                  </div> */}
                   <div className='font-medium text-xl mt-7 pb-7 border-b'>
-                    {t('Statistics.contoursCount')}: {getStatisticValue(crop, 'total_contours')}
+                    Jami {crop.crop_id === 1 ? "g'alla" : 'paxta'} ekilishi
+                    kerak bo'lgan yer maydoni: 5 600 ga
                   </div>
-                  <div className='font-medium text-xl mt-7 pb-7 border-b'>
+                  {/* <div className='font-medium text-xl mt-7 pb-7 border-b'>
                     {t('Statistics.wellCultivatedFields')}: {getStatisticValue(crop, 'percentage_well_grown_fields')}
                   </div>
                   <div className='font-medium text-xl mt-7 pb-7 border-b'>
@@ -104,6 +111,10 @@ const Statistics = () => {
                   </div>
                   <div className='font-medium text-xl mt-7'>
                     {t('Statistics.unplantedFields')}: {getStatisticValue(crop, 'percentage_unplanted_fields')}
+                  </div> */}
+                  <div className='font-medium text-xl mt-7'>
+                    {t('Statistics.contoursCount')}:{' '}
+                    {getStatisticValue(crop, 'total_contours')}
                   </div>
                 </div>
               </div>

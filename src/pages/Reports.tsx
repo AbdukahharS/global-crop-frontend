@@ -7,6 +7,7 @@ import ChevronRightWhite from '../assets/icons/chevron-right-white.svg'
 import type { Region, District } from '../types'
 import api from '../api/axios'
 import { toast } from 'sonner'
+import { processRegions, processDistricts } from '../utils/regions'
 
 const Reports = () => {
   const { t } = useTranslation()
@@ -32,7 +33,7 @@ const Reports = () => {
       try {
         const regionsRes = await api('/regions')
 
-        setRegions(regionsRes.data.data)
+        setRegions(processRegions(regionsRes.data.data))
       } catch (error: unknown) {
         console.error(error)
         const errorMessage = error instanceof Error ? error.message : 'Unknown error'
@@ -48,7 +49,7 @@ const Reports = () => {
       try {
         const regionsRes = await api(`/regions/${region_soato}/districts`)
 
-        setDistricts(regionsRes.data.data)
+        setDistricts(processDistricts(regionsRes.data.data))
       } catch (error: unknown) {
         console.error(error)
         const errorMessage = error instanceof Error ? error.message : 'Unknown error'

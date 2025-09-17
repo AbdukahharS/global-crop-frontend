@@ -25,32 +25,42 @@ const Dropdown = ({
   className = '',
 }: DropdownProps) => {
   const [isOpen, setIsOpen] = useState(false)
-  const [buttonWidth, setButtonWidth] = useState<number | undefined>()
+  const [finalWidth, setFinalWidth] = useState<number | undefined>()
   const dropdownRef = useRef<HTMLDivElement>(null)
   const ulRef = useRef<HTMLUListElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
 
-  // Calculate the width of the options container and apply it to button by default
+  // Calculate the maximum width between button and options container
   useEffect(() => {
-    if (ulRef.current && data.length > 0) {
-      // Temporarily make the dropdown visible but off-screen to measure
+    if (ulRef.current && buttonRef.current && data.length > 0) {
+      // Measure options container width
       const ul = ulRef.current
       ul.style.visibility = 'hidden'
       ul.style.position = 'absolute'
       ul.style.top = '-9999px'
       ul.style.maxHeight = 'none'
       ul.style.opacity = '1'
-
-      const rect = ul.getBoundingClientRect()
-      setButtonWidth(rect.width)
-
-      // Reset styles
+      const optionsWidth = ul.getBoundingClientRect().width
+      
+      // Reset options container styles
       ul.style.visibility = ''
       ul.style.position = ''
       ul.style.top = ''
       ul.style.maxHeight = ''
       ul.style.opacity = ''
+
+      // Measure button width by temporarily removing fixed width
+      const button = buttonRef.current
+      const originalWidth = button.style.width
+      button.style.width = 'max-content'
+      const buttonWidth = button.getBoundingClientRect().width
+      button.style.width = originalWidth
+
+      // Set the final width to whichever is larger
+      const maxWidth = Math.max(optionsWidth, buttonWidth)
+      setFinalWidth(maxWidth)
     }
-  }, [data])
+  }, [data, selectedValue]) // Added selectedValue to recalculate when selection changes
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -59,7 +69,6 @@ const Dropdown = ({
         setIsOpen(false)
       }
     }
-
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
@@ -87,7 +96,8 @@ const Dropdown = ({
   return (
     <div className={`relative ${className}`} ref={dropdownRef}>
       <button
-        className={`py-[9px] border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium justify-center w-max
+        ref={buttonRef}
+        className={`py-[9px] border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium justify-center
           ${
             disabled
               ? 'border-gray-300 text-gray-400 cursor-not-allowed opacity-50'
@@ -95,7 +105,7 @@ const Dropdown = ({
           }`}
         onClick={handleToggle}
         disabled={disabled}
-        style={{ width: buttonWidth ? `${buttonWidth}px` : 'max-content' }}
+        style={{ width: finalWidth ? `${finalWidth}px` : 'max-content' }}
       >
         {getDisplayText()}
         <img
@@ -106,15 +116,15 @@ const Dropdown = ({
           alt="Chevron"
         />
       </button>
-
       <div
-        className={`absolute top-full left-0 z-50 overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`absolute top-full left-0 z-[8] transition-all duration-300 ease-in-out ${
           isOpen ? 'max-h-[3000px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
         <ul
           ref={ulRef}
-          className='flex flex-col rounded-[20px] shadow-lg bg-white mt-2 py-5 min-w-max'
+          className='flex flex-col rounded-[20px] shadow-lg bg-white mt-2 py-5 border border-gray-400'
+          style={{ width: finalWidth ? `${finalWidth}px` : 'max-content' }}
         >
           {data.map((item) => (
             <li
