@@ -29,7 +29,9 @@
     "searchButton": "Search",
     "learnMore": "Learn more",
     "farmerName": "Gaibnazarov Akbar",
-    "landArea": "1,100 hectares"
+    "landArea": "1,100 hectares",
+    "noCropChosen": "No crop is chosen",
+    "noCropChosenDescription": "Select a crop from the filters above or search for a specific farmer to view crop statistics."
   },
   "Login": {
     "globalCrop": "GLOBAL CROP",
@@ -175,9 +177,30 @@
     "november": "November",
     "december": "December"
   },
+  "MonthsShort": {
+    "january": "Jan",
+    "february": "Feb",
+    "march": "Mar",
+    "april": "Apr",
+    "may": "May",
+    "june": "Jun",
+    "july": "Jul",
+    "august": "Aug",
+    "september": "Sep",
+    "october": "Oct",
+    "november": "Nov",
+    "december": "Dec"
+  },
   "Breadcrumbs": {
     "statistics": "Statistics",
     "wheat": "Wheat",
     "farmer": "Farmer"
+  },
+  "CropStatistics": {
+    "wellPlanted": "Well planted",
+    "poorlyPlanted": "Poorly planted",
+    "mediumPlanted": "Medium planted",
+    "areaUnit": "5,000,000 x 6,000,000 m²",
+    "areaUnit2": "m²"
   }
 }
