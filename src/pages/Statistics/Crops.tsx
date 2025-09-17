@@ -19,6 +19,7 @@ import ChevronRight from '../../assets/icons/chevron-right.svg'
 import Dropdown from '../../components/Dropdown'
 import type { Region, District } from '../../types'
 import api from '../../api/axios'
+import { processRegions, processDistricts } from '../../utils/regions'
 import { Map as OLMap, View } from 'ol'
 import TileLayer from 'ol/layer/Tile'
 import VectorLayer from 'ol/layer/Vector'
@@ -87,7 +88,7 @@ const Crops = () => {
       try {
         const regionsRes = await api('/regions')
 
-        setRegions(regionsRes.data.data)
+        setRegions(processRegions(regionsRes.data.data))
       } catch (error: unknown) {
         console.error(error)
         const errorMessage =
@@ -104,7 +105,7 @@ const Crops = () => {
       try {
         const regionsRes = await api(`/regions/${region_soato}/districts`)
 
-        setDistricts(regionsRes.data.data)
+        setDistricts(processDistricts(regionsRes.data.data))
       } catch (error: unknown) {
         console.error(error)
         const errorMessage =

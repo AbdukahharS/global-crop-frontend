@@ -15,6 +15,7 @@ import YieldIcon from '../assets/icons/cart-color.svg'
 import Scanner from '../assets/icons/scanner-color.svg'
 import api from '../api/axios'
 import type { Region, District } from '../types'
+import { processRegions, processDistricts } from '../utils/regions'
 
 // Data arrays moved inside component to use translations
 
@@ -76,7 +77,7 @@ const Yield = () => {
       try {
         const regionsRes = await api('/regions')
 
-        setRegions(regionsRes.data.data)
+        setRegions(processRegions(regionsRes.data.data))
       } catch (error: unknown) {
         console.error(error)
         const errorMessage = error instanceof Error ? error.message : 'Unknown error'
@@ -92,7 +93,7 @@ const Yield = () => {
       try {
         const regionsRes = await api(`/regions/${region_soato}/districts`)
 
-        setDistricts(regionsRes.data.data)
+        setDistricts(processDistricts(regionsRes.data.data))
       } catch (error: unknown) {
         console.error(error)
         const errorMessage = error instanceof Error ? error.message : 'Unknown error'

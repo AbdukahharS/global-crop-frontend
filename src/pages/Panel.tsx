@@ -10,6 +10,7 @@ import { useAuth } from '../store/useAuth'
 import { useConfirm } from '../components/Modals/ConfirmModalProvider'
 import type { Region, District } from '../types'
 import Loader from '../components/Loader'
+import { processRegions, processDistricts } from '../utils/regions'
 
 interface User {
   first_name: string
@@ -58,8 +59,8 @@ const Panel = () => {
         const regionsRes = await api('/regions')
         const districtsRes = await api('/districts')
 
-        setRegions(regionsRes.data.data)
-        setDistricts(districtsRes.data.data)
+        setRegions(processRegions(regionsRes.data.data))
+        setDistricts(processDistricts(districtsRes.data.data))
       } catch (error: any) {
         console.error(error)
         toast.error(error?.message || error)
