@@ -29,7 +29,7 @@
     "searchButton": "Qidirish",
     "learnMore": "Batafsil ma'lumot",
     "farmerName": "Gaibnazarov Akbar",
-    "landArea": "1 100 gektar",
+    "landArea": "gektar",
     "noCropChosen": "Hech qanday ekin tanlanmagan",
     "noCropChosenDescription": "Ekin statistikasini ko'rish uchun yuqoridagi filtrlardan ekin tanlang yoki ma'lum bir fermerni qidiring."
   },
