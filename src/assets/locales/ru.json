@@ -29,7 +29,9 @@
     "searchButton": "Поиск",
     "learnMore": "Узнать больше",
     "farmerName": "Гаибназаров Акбар",
-    "landArea": "1 100 гектар"
+    "landArea": "1 100 гектар",
+    "noCropChosen": "Культура не выбрана",
+    "noCropChosenDescription": "Выберите культуру из фильтров выше или найдите конкретного фермера для просмотра статистики урожая."
   },
   "Login": {
     "globalCrop": "GLOBAL CROP",
@@ -175,9 +177,30 @@
     "november": "Ноябрь",
     "december": "Декабрь"
   },
+  "MonthsShort": {
+    "january": "Янв",
+    "february": "Фев",
+    "march": "Мар",
+    "april": "Апр",
+    "may": "Май",
+    "june": "Июн",
+    "july": "Июл",
+    "august": "Авг",
+    "september": "Сен",
+    "october": "Окт",
+    "november": "Ноя",
+    "december": "Дек"
+  },
   "Breadcrumbs": {
     "statistics": "Статистика",
     "wheat": "Пшеница",
     "farmer": "Фермер"
+  },
+  "CropStatistics": {
+    "wellPlanted": "Хорошо посажено",
+    "poorlyPlanted": "Плохо посажено",
+    "mediumPlanted": "Средне посажено",
+    "areaUnit": "5 000 000 x 6 000 000 м²",
+    "areaUnit2": "м²"
   }
 }

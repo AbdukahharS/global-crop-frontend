@@ -61,4 +61,9 @@ api.interceptors.response.use(
   }
 )
 
+export const getFarmerStatistics = async (cadOrTax: string) => {
+  const response = await api.get(`/farmer-statistics/?cad_or_tax=${cadOrTax}`)
+  return response.data
+}
+
 export default api

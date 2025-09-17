@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import ChevronDown from '../assets/icons/chevron-down.svg'
 import Dropdown from '../components/Dropdown'
 import Document from '../assets/icons/reports-color.svg'
 import ChevronRightWhite from '../assets/icons/chevron-right-white.svg'
@@ -13,8 +12,6 @@ const Reports = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [openFilter, setOpenFilter] = useState(false)
-  const [openDropdown, setOpenDropdown] = useState(false)
-  const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null)
   const [regions, setRegions] = useState<Region[]>([])
@@ -36,9 +33,10 @@ const Reports = () => {
         const regionsRes = await api('/regions')
 
         setRegions(regionsRes.data.data)
-      } catch (error: any) {
+      } catch (error: unknown) {
         console.error(error)
-        toast.error(error?.message || error)
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        toast.error(errorMessage)
       }
     }
 
@@ -51,9 +49,10 @@ const Reports = () => {
         const regionsRes = await api(`/regions/${region_soato}/districts`)
 
         setDistricts(regionsRes.data.data)
-      } catch (error: any) {
+      } catch (error: unknown) {
         console.error(error)
-        toast.error(error?.message || error)
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        toast.error(errorMessage)
       }
     }
     if (selectedRegion) {
@@ -92,55 +91,24 @@ const Reports = () => {
       </div>
       <div className='flex flex-row gap-7 mt-11 items-start'>
         <div className='flex flex-col gap-3'>
-          <button
-            className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
-            onClick={() => setOpenDropdown((prev) => !prev)}
-          >
-            {t('Reports.regionList')}
-            <img
-              src={ChevronDown}
-              className={`transition-transform duration-300 ${
-                openDropdown ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
           <Dropdown
-            openDropdown={openDropdown}
             data={regions}
-            setSelectedValue={setSelectedRegion}
-            selectedValue={selectedRegion}
             title='name'
             value='soato'
+            setSelectedValue={setSelectedRegion}
+            selectedValue={selectedRegion}
+            placeholder={t('Reports.regionList')}
           />
         </div>
         <div className='flex flex-col gap-3'>
-          <button
-            className={`py-[9px] border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium w-max
-            ${
-              selectedRegion
-                ? 'border-primary text-primary'
-                : 'border-gray-300 text-gray-400 !cursor-not-allowed opacity-50'
-            }`}
-            onClick={() => {
-              if (selectedRegion) setOpenDistrictDropdown((prev) => !prev)
-            }}
-            disabled={!selectedRegion}
-          >
-            {t('Reports.districtList')}
-            <img
-              src={ChevronDown}
-              className={`transition-transform duration-300 ${
-                openDistrictDropdown ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
           <Dropdown
-            openDropdown={openDistrictDropdown}
             data={districts}
-            setSelectedValue={setSelectedDistrict}
-            selectedValue={selectedDistrict}
             title='name'
             value='soato'
+            setSelectedValue={setSelectedDistrict}
+            selectedValue={selectedDistrict}
+            placeholder={t('Reports.districtList')}
+            disabled={!selectedRegion}
           />
         </div>
         <input

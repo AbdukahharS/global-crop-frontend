@@ -29,7 +29,9 @@
     "searchButton": "Қидириш",
     "learnMore": "Батафсил маълумот",
     "farmerName": "Гайибназаров Акбар",
-    "landArea": "1 100 гектар"
+    "landArea": "1 100 гектар",
+    "noCropChosen": "Ҳеч қандай экин танланмаган",
+    "noCropChosenDescription": "Экин статистикасини кўриш учун юқоридаги филтрлардан экин танланг ёки маълум бир фермерни қидиринг."
   },
   "Login": {
     "globalCrop": "GLOBAL CROP",
@@ -175,9 +177,30 @@
     "november": "Ноябр",
     "december": "Декабр"
   },
+  "MonthsShort": {
+    "january": "Ян",
+    "february": "Фев",
+    "march": "Мар",
+    "april": "Апр",
+    "may": "Май",
+    "june": "Июн",
+    "july": "Июл",
+    "august": "Авг",
+    "september": "Сен",
+    "october": "Окт",
+    "november": "Ноя",
+    "december": "Дек"
+  },
   "Breadcrumbs": {
     "statistics": "Статистика",
     "wheat": "Буғдой",
     "farmer": "Фермер"
+  },
+  "CropStatistics": {
+    "wellPlanted": "Яхши экилган",
+    "poorlyPlanted": "Ёмон экилган",
+    "mediumPlanted": "Ўртача экилган",
+    "areaUnit": "5 000 000 x 6 000 000 м²",
+    "areaUnit2": "м²"
   }
 }

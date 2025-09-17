@@ -10,7 +10,6 @@ import {
   CartesianGrid,
   Tooltip,
 } from 'recharts'
-import ChevronDown from '../assets/icons/chevron-down.svg'
 import Dropdown from '../components/Dropdown'
 import YieldIcon from '../assets/icons/cart-color.svg'
 import Scanner from '../assets/icons/scanner-color.svg'
@@ -35,10 +34,10 @@ function formatNumberShort(value: number): string {
 
 const Yield = () => {
   const { t } = useTranslation()
-  const [openDropdown, setOpenDropdown] = useState(false)
-  const [openDistrictDropdown, setOpenDistrictDropdown] = useState(false)
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null)
+  const [selectedYear, setSelectedYear] = useState<string | null>('2025')
+  const [selectedMonth, setSelectedMonth] = useState<string | null>(null)
   const [regions, setRegions] = useState<Region[]>([])
   const [districts, setDistricts] = useState<District[]>([])
 
@@ -78,9 +77,10 @@ const Yield = () => {
         const regionsRes = await api('/regions')
 
         setRegions(regionsRes.data.data)
-      } catch (error: any) {
+      } catch (error: unknown) {
         console.error(error)
-        toast.error(error?.message || error)
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        toast.error(errorMessage)
       }
     }
 
@@ -93,9 +93,10 @@ const Yield = () => {
         const regionsRes = await api(`/regions/${region_soato}/districts`)
 
         setDistricts(regionsRes.data.data)
-      } catch (error: any) {
+      } catch (error: unknown) {
         console.error(error)
-        toast.error(error?.message || error)
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        toast.error(errorMessage)
       }
     }
     if (selectedRegion) {
@@ -113,58 +114,23 @@ const Yield = () => {
         {t('Yield.subtitle')}
       </h2>
       <div className='flex flex-row gap-7 mt-11 items-start'>
-        <div className='flex flex-col gap-3'>
-          <button
-            className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
-            onClick={() => setOpenDropdown((prev) => !prev)}
-          >
-            {t('Yield.regionListTitle')}
-            <img
-              src={ChevronDown}
-              className={`transition-transform duration-300 ${
-                openDropdown ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
-          <Dropdown
-            openDropdown={openDropdown}
-            data={regions}
-            setSelectedValue={setSelectedRegion}
-            selectedValue={selectedRegion}
-            title='name'
-            value='soat0'
-          />
-        </div>
-        <div className='flex flex-col gap-3'>
-          <button
-            className={`py-[9px] border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium w-max
-            ${
-              selectedRegion
-                ? 'border-primary text-primary'
-                : 'border-gray-300 text-gray-400 !cursor-not-allowed opacity-50'
-            }`}
-            onClick={() => {
-              if (selectedRegion) setOpenDistrictDropdown((prev) => !prev)
-            }}
-            disabled={!selectedRegion}
-          >
-            {t('Yield.districtListTitle')}
-            <img
-              src={ChevronDown}
-              className={`transition-transform duration-300 ${
-                openDistrictDropdown ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
-          <Dropdown
-            openDropdown={openDistrictDropdown}
-            data={districts}
-            setSelectedValue={setSelectedDistrict}
-            selectedValue={selectedDistrict}
-            value='soato'
-            title='name'
-          />
-        </div>
+        <Dropdown
+          data={regions}
+          setSelectedValue={setSelectedRegion}
+          selectedValue={selectedRegion}
+          title='name'
+          value='soato'
+          placeholder={t('Yield.regionListTitle')}
+        />
+        <Dropdown
+          data={districts}
+          setSelectedValue={setSelectedDistrict}
+          selectedValue={selectedDistrict}
+          value='soato'
+          title='name'
+          placeholder={t('Yield.districtListTitle')}
+          disabled={!selectedRegion}
+        />
       </div>
       <div className='flex flex-row items-center gap-3 font-montserrat font-bold text-primary text-xl mt-10'>
         <img src={Scanner} alt='Cart Icon' />
@@ -197,50 +163,22 @@ const Yield = () => {
         </ResponsiveContainer>
       </div>
       <div className='flex flex-row gap-7 mt-11 items-start'>
-        <div className='flex flex-col gap-3'>
-          <button
-            className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
-            onClick={() => setOpenDropdown((prev) => !prev)}
-          >
-            2025
-            <img
-              src={ChevronDown}
-              className={`transition-transform duration-300 ${
-                openDropdown ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
-          <Dropdown
-            openDropdown={openDropdown}
-            data={[{ year: '2023' }, { year: '2024' }, { year: '2025' }]}
-            setSelectedValue={setSelectedRegion}
-            selectedValue={selectedRegion}
-            title='year'
-            value='year'
-          />
-        </div>
-        <div className='flex flex-col gap-3'>
-          <button
-            className='py-[9px] border-primary border bg-white rounded-4xl flex flex-row px-9 gap-3 font-medium text-primary w-max'
-            onClick={() => setOpenDropdown((prev) => !prev)}
-          >
-            {t('Months.march')}
-            <img
-              src={ChevronDown}
-              className={`transition-transform duration-300 ${
-                openDropdown ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
-          <Dropdown
-            openDropdown={openDropdown}
-            data={months}
-            setSelectedValue={setSelectedRegion}
-            selectedValue={selectedRegion}
-            title='month'
-            value='month'
-          />
-        </div>
+        <Dropdown
+          data={[{ year: '2023' }, { year: '2024' }, { year: '2025' }]}
+          setSelectedValue={setSelectedYear}
+          selectedValue={selectedYear}
+          title='year'
+          value='year'
+          placeholder='2025'
+        />
+        <Dropdown
+          data={months}
+          setSelectedValue={setSelectedMonth}
+          selectedValue={selectedMonth}
+          title='month'
+          value='month'
+          placeholder={t('Months.march')}
+        />
       </div>
       <div className='mt-10 flex flex-row items-center gap-2.5 text-primary text-xl font-semibold'>
         <img src={Scanner} alt='Scanner icon' />

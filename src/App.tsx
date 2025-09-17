@@ -56,6 +56,7 @@ function App() {
           <Route element={<ProtectedLayout />}>
             <Route path='/' element={<Statistics />} />
             <Route path='/statistics' element={<Statistics />} />
+            <Route path='/statistics/crops/' element={<Crops />} />
             <Route path='/statistics/crops/:id' element={<Crops />} />
             <Route path='/statistics/crops/farmer' element={<Farmer />} />
             <Route path='/analysis' element={<Analysis />} />

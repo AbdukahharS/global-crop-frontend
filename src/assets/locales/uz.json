@@ -29,7 +29,9 @@
     "searchButton": "Qidirish",
     "learnMore": "Batafsil ma'lumot",
     "farmerName": "Gaibnazarov Akbar",
-    "landArea": "1 100 gektar"
+    "landArea": "1 100 gektar",
+    "noCropChosen": "Hech qanday ekin tanlanmagan",
+    "noCropChosenDescription": "Ekin statistikasini ko'rish uchun yuqoridagi filtrlardan ekin tanlang yoki ma'lum bir fermerni qidiring."
   },
   "Login": {
     "globalCrop": "GLOBAL CROP",
@@ -175,9 +177,30 @@
     "november": "Noyabr",
     "december": "Dekabr"
   },
+  "MonthsShort": {
+    "january": "Yan",
+    "february": "Fev",
+    "march": "Mar",
+    "april": "Apr",
+    "may": "May",
+    "june": "Iyn",
+    "july": "Iyl",
+    "august": "Avg",
+    "september": "Sen",
+    "october": "Okt",
+    "november": "Noy",
+    "december": "Dek"
+  },
   "Breadcrumbs": {
     "statistics": "Statistika",
     "wheat": "Bug'doy",
     "farmer": "Fermer"
+  },
+  "CropStatistics": {
+    "wellPlanted": "Yaxshi ekilgan",
+    "poorlyPlanted": "Yomon ekilgan",
+    "mediumPlanted": "O'rtacha ekilgan",
+    "areaUnit": "5 000 000 x 6 000 000 m²",
+    "areaUnit2": "m²"
   }
 }
