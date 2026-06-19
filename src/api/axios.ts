@@ -2,8 +2,11 @@ import axios from 'axios'
 // import i18n from 'i18next'
 import { useAuth } from '../store/useAuth'
 
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ?? 'https://global-crop.abdukahhar.uz/api/v1'
+
 const api = axios.create({
-  baseURL: 'https://global-crop.a-bro.uz/api/v1',
+  baseURL: API_BASE_URL,
 })
 
 // Attach token and language header to each request

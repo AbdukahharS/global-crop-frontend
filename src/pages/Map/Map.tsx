@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useEffect, useRef, useState } from 'react'
-import api from '../../api/axios'
+import api, { API_BASE_URL } from '../../api/axios'
 import { Map as OLMap, View } from 'ol'
 import TileLayer from 'ol/layer/Tile'
 import VectorTileLayer from 'ol/layer/VectorTile'
@@ -84,7 +84,7 @@ const Map = () => {
     const vectorTileLayer = new VectorTileLayer({
       source: new VectorTileSource({
         format: new MVT(),
-        url: 'https://global-crop.a-bro.uz/api/v1/tiles/agro/land/{z}/{x}/{y}.pbf',
+        url: `${API_BASE_URL}/tiles/agro/land/{z}/{x}/{y}.pbf`,
       }),
       style: function () {
         // Default style - selection styling will be handled by highlight layer
@@ -202,7 +202,7 @@ const Map = () => {
           setSelectedFeature(feature)
 
           try {
-            const response = await api.get(`https://global-crop.a-bro.uz/api/v1/land/${landId}/`)
+            const response = await api.get(`/land/${landId}/`)
             if (response.data.success) {
               const landData = response.data.data
               setSelectedLand(landData)
